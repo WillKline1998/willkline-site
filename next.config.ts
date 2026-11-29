@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
     // need direct-to-Blob client uploads (see docs/STATUS.md).
     serverActions: { bodySizeLimit: "4.5mb" },
   },
+  // The Lab's "polymetric sequencer" teaser was renamed karlheinz (scripts/add-karlheinz-lab.ts moves the row).
+  async redirects() {
+    return [{ source: "/lab/polymetric-sequencer", destination: "/lab/karlheinz", permanent: true }];
+  },
 };
 
 export default nextConfig;

@@ -77,3 +77,6 @@ Will wants to click-cycle themes without moving the mouse. A sidebar button move
 
 ## 2026-11-21 — Bio: only the photo is sticky
 Heading joins the text column and scrolls with it; the sticky `.bio-band` was removed (the band now scrolls with the heading, like every other page). `--bio-photo-top` is both the natural offset and the sticky top so the photo never drifts.
+## 2026-11-29 — Renamed Lab entries move their slug (with a redirect)
+The polymetric sequencer became karlheinz, so its Lab row moved to slug `karlheinz` (same row, same sort order) and `next.config.ts` 308-redirects the old `/lab/polymetric-sequencer` URL. Lab "coming soon" stays copy + BUILDING status (no comingSoon column, unlike Album); a teaser card is the short "Not much to see yet … More here when it's ready to play with." shape, and the full write-up replaces it when the project is close to release. No new dependencies.
+
