@@ -768,10 +768,25 @@ html[data-theme="pop-art"] .site-main {
   html[data-theme="pop-art"] .site-main {
     --band: 8.25rem;
     background:
-      radial-gradient(circle at calc(100% - 6rem) 5.6rem, var(--sec2, var(--blue)) 3.6rem, var(--black) calc(3.6rem + 1px) 4rem, transparent calc(4rem + 1px)),
+      radial-gradient(circle at calc(100% - 6rem) var(--circle-y), var(--sec2, var(--blue)) 3.6rem, var(--black) calc(3.6rem + 1px) 4rem, transparent calc(4rem + 1px)),
       linear-gradient(var(--black), var(--black)) 0 var(--band) / 100% 6px no-repeat,
       linear-gradient(var(--sec, var(--orange)), var(--sec, var(--orange))) 0 0 / 100% var(--band) no-repeat;
   }
+}
+/* The poster circle hangs off the band's black rule (centre 2.65rem above it = 5.6rem in the standard band), so
+   a page with a taller band keeps the same circle-to-rule relationship instead of a circle stuck at the top. */
+html[data-theme="pop-art"] .site-main { --circle-y: calc(var(--band) - 2.65rem); }
+/* Lab detail pages: the "← Lab" link and status chips sit ABOVE the title, so the standard band (sized for a page
+   that opens with its title) left the title straddling the black rule at every width. The meta row goes side by
+   side (one chip-height row) and the band grows by exactly that row plus its gap — the title then sits in the band
+   the way it does on every other page. header_audit.py checks /lab/[slug] at all widths. */
+html[data-theme="pop-art"] .lab-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; margin-bottom: 0.6rem; }
+html[data-theme="pop-art"] .lab-meta .small { margin: 0; }
+html[data-theme="pop-art"] .lab-meta a { color: var(--black); font-weight: 700; } /* accent blue on the blue band was ~2:1 */
+html[data-theme="pop-art"] .lab-meta .lab-statuses { margin: 0; }
+html[data-theme="pop-art"] .site-main:has(.lab-detail) { --lab-meta-h: 2.25rem; --band: calc(6.5rem + var(--lab-meta-h)); }
+@media (min-width: 768px) {
+  html[data-theme="pop-art"] .site-main:has(.lab-detail) { --band: calc(8.25rem + var(--lab-meta-h)); }
 }
 @media (min-width: 1080px) {
   html[data-theme="pop-art"] .site-main:has(.home) {

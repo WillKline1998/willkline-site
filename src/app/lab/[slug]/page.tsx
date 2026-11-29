@@ -36,10 +36,14 @@ export default async function LabProjectPage(props: PageProps<"/lab/[slug]">) {
   return (
     <article className="page lab-detail">
       <DemoBounce selector=".lab-detail .tech-chip" />
-      <p className="small">
-        <Link href="/lab">← Lab</Link>
-      </p>
-      <LabStatus status={p.status} />
+      {/* Back link + status chips: one meta row above the title. Pop art lays it out side by side and grows its
+          colour band by that row's height (globals.css, "Lab detail pages"), so the title stays inside the band. */}
+      <div className="lab-meta">
+        <p className="small">
+          <Link href="/lab">← Lab</Link>
+        </p>
+        <LabStatus status={p.status} />
+      </div>
       {/* A deliberately lowercase name ("polymetric sequencer") keeps its case instead of the uppercase title style. */}
       {/* Pop art keeps titles on one line in the band: long names (THE BLACK BOX SUITE) shrink to fit via
           --title-fit (≈ the title's width in ems; see globals.css). Short names keep the default. */}
