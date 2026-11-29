@@ -40,12 +40,15 @@ c.save(OUT+'black-box-suite.png', optimize=True); print('black-box-suite.png', c
 cr = Image.open('/Users/willkline/Projects/crank/juce-ui/screenshots/merge_crank_11.png').convert('RGB').crop((0, 112, 1800, 1280))
 cr.thumbnail((1400, 1400), Image.LANCZOS); save(cr, 'crank-at-11.webp')
 
-# karlheinz: FX window as the hero (16:9), sequencer + creature sketch inline
+# karlheinz: the main window with five tracks playing as the hero (Will: the FX rack alone was too bland for it).
+# 08 is a full-screen capture of the sequencer window in Live (4 drum tracks at 4/3/5/7 beats + one audio loop);
+# the window body crops to exactly 16:9. Inline: its SYNC strip, the FX rack (natural aspect), the creature sketch.
 K = '/Users/willkline/Projects/karlheinz-release/shots/'
+main = Image.open(K+'08_sequencer_5_tracks_in_live.png').convert('RGB')
+save(main.crop((62, 57, 1370, 793)), 'karlheinz-tracks.webp', 90)
+save(main.crop((62, 57, 1370, 232)), 'karlheinz-sync.webp', 90)
 fx = Image.open(K+'06_fx_window_in_live.png').convert('RGB').crop((62, 74, 1332, 762))
-save(pad169(fx, fx.getpixel((5, 5)), 1600), 'karlheinz.webp')
-seq = Image.open(K+'05_sequencer_window_in_live.png').convert('RGB').crop((60, 56, 1372, 416))
-save(seq, 'karlheinz-sequencer.webp')
+save(fx, 'karlheinz-fx.webp')
 blob = Image.open('/Users/willkline/Desktop/Brain/Projects/karlheinz-visualizer-shots/spike-blob-after-slashes.png').convert('RGB')
 save(blob.crop((0, 28, 640, 508)), 'karlheinz-creature-sketch.webp', 90)
 

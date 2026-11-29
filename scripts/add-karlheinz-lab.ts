@@ -35,7 +35,7 @@ Pressing stop rewinds every track to the top, so the next play starts all the lo
 
 ## When it all lines up
 
-![The main window: transport, the SYNC strip ("every 2.00 s") and one drum track.](/lab/karlheinz-sequencer.webp)
+![The SYNC strip: one ring per loop, and when all five line up again (every 38 min 30 s).](/lab/karlheinz-sync.webp)
 
 A strip across the top shows each loop as a ring that fills as it plays and flashes when it starts over. Next to it, karlheinz does the math for you: when every track will line up again ("every 10.5 s", "every 11 h 19 min", or "practically never"), with a countdown while it plays.
 
@@ -55,6 +55,8 @@ Every sample opens in the same editor: a zoomable waveform where you drag out th
 ## Effects
 
 Each track has its own effects rack: a 3-band EQ, drive, bitcrush, flanger, phaser, a dub delay that darkens as it repeats, a grain shimmer and a reverb. ECHO and VERB on the track row are the same controls as in the rack, so the everyday moves stay one reach away. An effect that's off costs no processing at all.
+
+![A track's effects rack: nine panels of knobs, from EQ and drive to grain shimmer and reverb.](/lab/karlheinz-fx.webp)
 
 ## Inside Live
 
@@ -82,8 +84,8 @@ What's left is mostly packaging: a full test pass inside Live, a release build o
 `,
   tech: "Max/MSP, Max for Live, Jitter",
   url: null,
-  imageUrl: "/lab/karlheinz.webp", // its effects rack, from the release-prep screenshots
-  imageAlt: "karlheinz's effects rack: nine panels of knobs in graphite and brass, from EQ and drive to grain shimmer and reverb.",
+  imageUrl: "/lab/karlheinz-tracks.webp", // the main window with five tracks playing, captured in Live
+  imageAlt: "karlheinz's main window in Live: four drum tracks looping at 4, 3, 5 and 7 beats and a synth pad on its own 5.5-second loop, all playing, with the SYNC strip counting down to when they line up again.",
 };
 
 async function main() {
