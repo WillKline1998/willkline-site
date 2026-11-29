@@ -155,6 +155,8 @@ model LabProject {
   tech        String   @default("") // comma-separated, e.g. "Next.js, Web Audio"
   url         String?  // live demo
   repoUrl     String?
+  imageUrl    String?  // card + page image: a static file under public/lab/ ("/lab/<file>"), like Album.coverUrl
+  imageAlt    String   @default("") // describes the image for screen readers
   sortOrder   Int      @default(0)
   published   Boolean  @default(true)
   createdAt   DateTime @default(now())

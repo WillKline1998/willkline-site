@@ -18,6 +18,16 @@ export default async function LabPage() {
         <ul className="lab-grid">
           {projects.map((p) => (
             <li key={p.id} className="lab-card">
+              {p.imageUrl &&
+                (p.body ? (
+                  <Link href={`/lab/${p.slug}`} className="lab-thumb-link" tabIndex={-1} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="lab-thumb" src={p.imageUrl} alt="" loading="lazy" />
+                  </Link>
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="lab-thumb" src={p.imageUrl} alt={p.imageAlt} loading="lazy" />
+                ))}
               <LabStatus status={p.status} />
               <h2 className="lab-title">{p.body ? <Link href={`/lab/${p.slug}`}>{p.title}</Link> : p.title}</h2>
               {p.description && <p className="lab-desc">{p.description}</p>}

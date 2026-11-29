@@ -24,6 +24,7 @@ export async function generateMetadata(
         openGraph: openGraph({
           title: p.title,
           description: p.description || undefined,
+          ...(p.imageUrl ? { images: [{ url: p.imageUrl, alt: p.imageAlt || p.title }] } : {}),
         }),
       }
     : {};
@@ -40,7 +41,14 @@ export default async function LabProjectPage(props: PageProps<"/lab/[slug]">) {
       </p>
       <LabStatus status={p.status} />
       {/* A deliberately lowercase name ("polymetric sequencer") keeps its case instead of the uppercase title style. */}
-      <h1 className={p.title === p.title.toLowerCase() ? "page-title as-written" : "page-title"}>{p.title}</h1>
+      {/* Pop art keeps titles on one line in the band: long names (THE BLACK BOX SUITE) shrink to fit via
+          --title-fit (≈ the title's width in ems; see globals.css). Short names keep the default. */}
+      <h1
+        className={p.title === p.title.toLowerCase() ? "page-title as-written" : "page-title"}
+        style={p.title.length > 7 ? ({ "--title-fit": (0.64 * p.title.length + 0.9).toFixed(1) } as React.CSSProperties) : undefined}
+      >
+        {p.title}
+      </h1>
       {p.description && <p className="lede">{p.description}</p>}
       {techList(p.tech).length > 0 && (
         <ul className="chips">
@@ -63,6 +71,12 @@ export default async function LabProjectPage(props: PageProps<"/lab/[slug]">) {
           </a>
         )}
       </p>
+      {p.imageUrl && (
+        <figure className="media media-image lab-hero">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.imageUrl} alt={p.imageAlt} />
+        </figure>
+      )}
       <Markdown>{p.body}</Markdown>
     </article>
   );

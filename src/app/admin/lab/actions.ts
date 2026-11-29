@@ -42,6 +42,8 @@ export async function saveProject(form: FormData) {
       tech: str(form, "tech"),
       url: optional(form, "url"),
       repoUrl: optional(form, "repoUrl"),
+      imageUrl: optional(form, "imageUrl"),
+      imageAlt: str(form, "imageAlt"),
       sortOrder: int(form, "sortOrder"),
       published: checked(form, "published"),
     },

@@ -4,6 +4,7 @@
 // teaser (slug polymetric-sequencer); the first run moves that row to the new slug, and next.config.ts redirects
 // the old URL. No live link: it isn't released yet.
 // Tech chips follow the Lab rule: the tools karlheinz is made of, not the tools used to build it.
+// Images are static files in public/lab/ (hero = imageUrl; the others sit inline in the body).
 // STANDING PRINCIPLE (Will): Lab entries never include price/store links/commerce framing — lab = educational
 // showcase only, product pages are the place for that. No prices, no itch.io/Gumroad/store URLs, no "buy"/"for sale";
 // `url` is only ever a live demo or free project page. This holds after release too, not just while unreleased.
@@ -33,6 +34,8 @@ Every track runs in one of two modes:
 Pressing stop rewinds every track to the top, so the next play starts all the loops together.
 
 ## When it all lines up
+
+![The main window: transport, the SYNC strip ("every 2.00 s") and one drum track.](/lab/karlheinz-sequencer.webp)
 
 A strip across the top shows each loop as a ring that fills as it plays and flashes when it starts over. Next to it, karlheinz does the math for you: when every track will line up again ("every 10.5 s", "every 11 h 19 min", or "practically never"), with a countdown while it plays.
 
@@ -65,6 +68,8 @@ The name belongs to two things on purpose. karlheinz is the instrument, and karl
 
 You don't turn its knobs directly. Drag the body to turn it, and whichever side faces you gets wetter. Shift-drag to slash a line through it, and a slot-machine reel spins (longer for a faster slash) and lands on one of the instrument's real parameters. Where the line cuts through the body decides which tracks it hits, and the deeper the cut, the bigger the change. Left alone, it keeps breathing: reverb, delay and tone drift on their own, and they swing harder for a while after you've been cutting into it. One button undoes every slash and puts every knob back where you had it.
 
+![An early sketch of the creature, dented after a few slashes.](/lab/karlheinz-creature-sketch.webp)
+
 This is where I started on something I'm especially interested in: a non-deterministic element in music software, a control you can play without knowing exactly what it will do.
 
 ## How it's built
@@ -77,6 +82,8 @@ What's left is mostly packaging: a full test pass inside Live, a release build o
 `,
   tech: "Max/MSP, Max for Live, Jitter",
   url: null,
+  imageUrl: "/lab/karlheinz.webp", // its effects rack, from the release-prep screenshots
+  imageAlt: "karlheinz's effects rack: nine panels of knobs in graphite and brass, from EQ and drive to grain shimmer and reverb.",
 };
 
 async function main() {

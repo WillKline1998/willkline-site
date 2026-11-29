@@ -32,6 +32,8 @@ export default async function EditProject(props: PageProps<"/admin/lab/[id]">) {
         <label>Tools / tech, comma-separated<input type="text" name="tech" defaultValue={p.tech} placeholder="Max/MSP, Web Audio, TypeScript" /></label>
         <label>Live link (optional)<input type="url" name="url" defaultValue={p.url ?? ""} /></label>
         <label>Code link (optional)<input type="url" name="repoUrl" defaultValue={p.repoUrl ?? ""} /></label>
+        <label>Image (optional): a file in public/lab, e.g. /lab/headroom.webp<input type="text" name="imageUrl" defaultValue={p.imageUrl ?? ""} placeholder="/lab/name.webp" /></label>
+        <label>Image description (for screen readers)<input type="text" name="imageAlt" defaultValue={p.imageAlt} /></label>
         <label>Write-up (optional; adds a &quot;Read more&quot; page). Same formatting as Writing posts.<textarea name="body" rows={14} defaultValue={p.body} /></label>
         <div className="inline-form">
           <label>Order <input type="number" name="sortOrder" defaultValue={p.sortOrder} style={{ width: 70 }} /></label>

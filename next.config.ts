@@ -8,9 +8,14 @@ const nextConfig: NextConfig = {
     // need direct-to-Blob client uploads (see docs/STATUS.md).
     serverActions: { bodySizeLimit: "4.5mb" },
   },
-  // The Lab's "polymetric sequencer" teaser was renamed karlheinz (scripts/add-karlheinz-lab.ts moves the row).
+  // Renamed Lab entries keep their old URLs: the "polymetric sequencer" teaser became karlheinz
+  // (scripts/add-karlheinz-lab.ts), and the CRANK teaser became a section of THE BLACK BOX SUITE
+  // (scripts/add-black-box-suite-lab.ts). Each script moves its row to the new slug.
   async redirects() {
-    return [{ source: "/lab/polymetric-sequencer", destination: "/lab/karlheinz", permanent: true }];
+    return [
+      { source: "/lab/polymetric-sequencer", destination: "/lab/karlheinz", permanent: true },
+      { source: "/lab/crank", destination: "/lab/black-box-suite", permanent: true },
+    ];
   },
 };
 
