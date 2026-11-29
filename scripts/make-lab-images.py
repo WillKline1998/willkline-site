@@ -35,10 +35,13 @@ L.thumbnail((1360, 1360), Image.LANCZOS)
 c = Image.new('RGB', (1600, 900), (0x13, 0x16, 0x1A)); c.paste(L, ((1600-L.width)//2, (900-L.height)//2), L)
 c.save(OUT+'black-box-suite.png', optimize=True); print('black-box-suite.png', c.size, os.path.getsize(OUT+'black-box-suite.png'))
 
-# CRANK at 11 (inline, natural aspect)
-# Cropped below the header strip: it still reads the retired working title "THE BLACK BOX LINE / NO. 1".
-cr = Image.open('/Users/willkline/Projects/crank/juce-ui/screenshots/merge_crank_11.png').convert('RGB').crop((0, 112, 1800, 1280))
-cr.thumbnail((1400, 1400), Image.LANCZOS); save(cr, 'crank-at-11.webp')
+# CRANK at 11 (inline, natural aspect): the WHOLE plugin window, header "THE BLACK BOX SUITE / NO. 1" included.
+# Source = the suite-header build in Max's vst~ (tests/hosttest_labshot.maxpat, 220 Hz tone in, crank 11), a native
+# 1x window capture. Only the macOS title bar (top 29 px) is cut; the rounded window corners are filled with the
+# plugin's own slate so nothing transparent shows on the page.
+src = Image.open('/Users/willkline/Projects/crank/juce-ui/screenshots/suite_crank_11_maxhost.png').convert('RGBA')
+cr = Image.new('RGB', src.size, (19, 23, 26)); cr.paste(src, (0, 0), src)
+save(cr.crop((0, 29, src.width, src.height)), 'crank-suite-at-11.webp', 90)
 
 # karlheinz: the main window with five tracks playing as the hero (Will: the FX rack alone was too bland for it).
 # 08 is a full-screen capture of the sequencer window in Live (4 drum tracks at 4/3/5/7 beats + one audio loop);

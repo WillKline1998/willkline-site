@@ -44,7 +44,7 @@ These came out of building CRANK, and they're the plan for what follows.
 
 ## No. 1: CRANK
 
-![CRANK at 11.](/lab/crank-at-11.webp)
+![CRANK at 11.](/lab/crank-suite-at-11.webp)
 
 A degradation plugin: distortion, bit crushing, ring modulation and tape-style wow and flutter, with one big knob that goes to 11. Turn the crank and the sound tears itself apart. Half of what it pulls on is fixed, so it always gets louder and dirtier. The other half is redrawn every time you move it, so it never comes apart quite the same way twice.
 
