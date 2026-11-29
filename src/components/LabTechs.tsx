@@ -129,6 +129,22 @@ export const TECH: Record<string, TechInfo> = {
     blurb:
       "A visual programming language for music and sound, made by Cycling '74. Instead of writing lines of code you place boxes on a canvas and wire them together, and audio and timing flow through the wires.",
   },
+  "Max for Live": {
+    blurb:
+      "The bridge that runs Max patches inside Ableton Live as ordinary devices. karlheinz is one: it sits on a track, follows Live's tempo and transport, and its knobs can be automated like any built-in instrument.",
+  },
+  Jitter: {
+    blurb:
+      "The video and 3D-graphics side of Max. It draws karlheinz's visualizer: the soft, breathing body you can turn and slice through.",
+  },
+  RNBO: {
+    blurb:
+      "A Cycling '74 tool that turns a Max-style patch into real code: a VST3 or Audio Unit plugin, a web page, or C++. CRANK's sound engine is an RNBO patch exported this way.",
+  },
+  JUCE: {
+    blurb:
+      "A C++ framework for building audio plugins and apps that load in any DAW. It wraps CRANK's RNBO engine and draws its custom interface.",
+  },
   "Claude Code": {
     logo: "/tech/claude.svg",
     blurb:
