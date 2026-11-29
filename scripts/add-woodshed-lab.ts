@@ -1,4 +1,7 @@
 // One-off: adds the "coming soon" Woodshed card to the Lab. Safe to re-run (does nothing if it exists).
+// STANDING PRINCIPLE (Will): Lab entries never include price/store links/commerce framing — lab = educational
+// showcase only, product pages are the place for that. No prices, no itch.io/Gumroad/store URLs, no "buy"/"for sale";
+// `url` is only ever a live demo or free project page. This holds after release too, not just while unreleased.
 import "dotenv/config";
 import { db } from "../src/lib/db";
 

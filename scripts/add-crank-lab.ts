@@ -2,6 +2,9 @@
 // re-run to update the entry (the Lab card is a snapshot, not a changelog). Deliberately a teaser, in the same
 // shape as karlheinz's first "polymetric sequencer" card: the full write-up comes when it ships.
 // No live link: it isn't released yet. Tech chips follow the Lab rule: what CRANK is made of, not what built it.
+// STANDING PRINCIPLE (Will): Lab entries never include price/store links/commerce framing — lab = educational
+// showcase only, product pages are the place for that. No prices, no itch.io/Gumroad/store URLs, no "buy"/"for sale";
+// `url` is only ever a live demo or free project page. This holds after release too, not just while unreleased.
 import "dotenv/config";
 import { db } from "../src/lib/db";
 

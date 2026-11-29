@@ -4,6 +4,9 @@
 // teaser (slug polymetric-sequencer); the first run moves that row to the new slug, and next.config.ts redirects
 // the old URL. No live link: it isn't released yet.
 // Tech chips follow the Lab rule: the tools karlheinz is made of, not the tools used to build it.
+// STANDING PRINCIPLE (Will): Lab entries never include price/store links/commerce framing — lab = educational
+// showcase only, product pages are the place for that. No prices, no itch.io/Gumroad/store URLs, no "buy"/"for sale";
+// `url` is only ever a live demo or free project page. This holds after release too, not just while unreleased.
 import "dotenv/config";
 import { db } from "../src/lib/db";
 
