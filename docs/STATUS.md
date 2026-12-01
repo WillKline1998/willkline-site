@@ -2,6 +2,12 @@
 
 Newest first. Every work session ends with an entry: what changed, what's verified, what's next.
 
+## 2026-11-30 — Lab: THE BLACK BOX SUITE gets full CRANK + REFLECTOR sections (shipped, $5 link each)
+- Done: CRANK (No. 1) and REFLECTOR (No. 2) shipped on itch.io today. `scripts/add-black-box-suite-lab.ts` now gives both full sections (text follows the live itch.io listings; inline images = the listings' own screenshots in `public/lab/` — `crank-at-2-5.webp`, `reflector-stone-room/thorn/cathedral.webp` — plus the existing `crank-suite-at-11.webp`), each ending with one plain line "**$5. Get <NAME> on itch.io**". Status "In progress" + "Live"; description says CRANK and REFLECTOR are the first two. Products stay sections of the suite entry (Nov 29 rule), not their own Lab pages.
+- Rule change (Will, Nov 30): a Lab entry MAY name the price and link the listing; still no embedded checkout/buy widget or "economic decision-making" (DECISIONS.md; header comments of every lab script updated).
+- Parked, NOT on main: a commerce page `/black-box-suite` with itch.io's official embed widgets (branch `shop-itch-widget`), ready if Will wants a shop page.
+- Verified: script run twice on a throwaway DB (add, then update); local `next start` with screenshots (pop art / Original, 1366 / 390): no iframes on the Lab page, both $5 links, images 200, no sideways scroll; live checks after deploy + prod script.
+
 ## 2026-11-29 — Lab: CRANK re-shot full-window with the suite header
 - Done: new inline CRANK image `public/lab/crank-suite-at-11.webp` (900×639, natural aspect) = the WHOLE plugin window at crank 11, header "THE BLACK BOX SUITE / NO. 1" visible (only the macOS title bar cut). Captured in Max `vst~` with the suite-header build (`~/Projects/crank/juce-ui/tests/hosttest_labshot.maxpat`, 220 Hz tone in, no dac~); source `~/Projects/crank/juce-ui/screenshots/suite_crank_11_maxhost.png`. Crank 11 = strain 110%, cracks across the knob and strain panel, glitched scope (Will's favourite "gets crazy" state). The old header-cropped `crank-at-11.webp` is removed. Built by `scripts/make-lab-images.py`; Markdown in `scripts/add-black-box-suite-lab.ts` (re-run against prod).
 - Verified: new image 200 image/webp live (byte-identical) before the prod script ran; live /lab/black-box-suite references only `crank-suite-at-11.webp` (plus the hero lockup), no `crank-at-11.webp`.

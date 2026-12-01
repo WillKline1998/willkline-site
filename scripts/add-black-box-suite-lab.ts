@@ -2,23 +2,25 @@
 // re-run to update the entry (the Lab card is a snapshot, not a changelog).
 // The suite is the entry; its products are sections inside it, not pages of their own (Will, Nov 29). This entry
 // began as the standalone CRANK teaser (slug `crank`, scripts/add-crank-lab.ts); the first run moves that row to
-// the new slug, and next.config.ts 308-redirects /lab/crank. CRANK's section stays teaser-length until it ships;
-// a product gets its full write-up only once it's out (the karlheinz precedent).
+// the new slug, and next.config.ts 308-redirects /lab/crank. Both shipped products (CRANK No. 1, REFLECTOR No. 2,
+// released Nov 30 on itch.io) have full sections; their text follows the live itch.io listings and their inline
+// images are the listings' own screenshots (public/lab/crank-*.webp, reflector-*.webp) plus the Lab's CRANK-at-11 shot.
 // Name: always THE BLACK BOX SUITE in caps; tagline and mission are Will's words, verbatim (brand guide:
 // ~/Projects/black-box-suite-brand/docs/BRAND-GUIDE.md). Images are static files in public/lab/: the hero is the
 // horizontal on-dark lockup from the brand package's wordmark/png on slate-900 (re-make it if the mark changes).
-// No live link: nothing is released yet. Tech chips follow the Lab rule: what CRANK is made of, not what built it.
-// STANDING PRINCIPLE (Will): Lab entries never include price/store links/commerce framing — lab = educational
-// showcase only, product pages are the place for that. No prices, no itch.io/Gumroad/store URLs, no "buy"/"for sale";
-// `url` is only ever a live demo or free project page. This holds after release too, not just while unreleased.
+// No `url`: the suite has more than one product. Tech chips follow the Lab rule: what it's made of, not what built it.
+// STANDING PRINCIPLE (Will, refined Nov 30): the Lab is an educational showcase, not a storefront. A shipped product
+// MAY get one plain text line with its price and a link to its listing ("$5. Get it on itch.io"). NO embedded
+// checkout/buy widget (itch.io iframe), no sales pitch, no pricing tiers, bundles or "economic decision-making" on
+// the Lab. A dedicated commerce page (parked on branch shop-itch-widget: /black-box-suite) is the place for those.
 import "dotenv/config";
 import { db } from "../src/lib/db";
 
 const entry = {
   title: "THE BLACK BOX SUITE",
-  status: "BUILDING",
+  status: "BUILDING,LIVE",
   description:
-    "Non-deterministic music software. Every tool in it has one part you can't master: the black box. CRANK is the first.",
+    "Non-deterministic music software. Every tool in it has one part you can't master: the black box. CRANK and REFLECTOR are the first two.",
   body: `## Rethink how you play with sound, not recreate how you play with sound.
 
 THE BLACK BOX SUITE is non-deterministic music software. Every product includes an unmasterable element: the black box. The goal is to inspire play, action, reaction, and chance.
@@ -44,11 +46,59 @@ These came out of building CRANK, and they're the plan for what follows.
 
 ## No. 1: CRANK
 
-![CRANK at 11.](/lab/crank-suite-at-11.webp)
+![CRANK at 11: the strain gauge and the scope crack and tear.](/lab/crank-suite-at-11.webp)
 
-A degradation plugin: distortion, bit crushing, ring modulation and tape-style wow and flutter, with one big knob that goes to 11. Turn the crank and the sound tears itself apart. Half of what it pulls on is fixed, so it always gets louder and dirtier. The other half is redrawn every time you move it, so it never comes apart quite the same way twice.
+CRANK is a degradation pedal built around a single idea: one knob, 0 to 11, that you can't fully predict.
 
-More here when it's ready to play with.
+Turning the crank always does two things for certain: volume and drive climb, every time, no exceptions. That's the deterministic backbone: no matter how far you push it, CRANK can never randomize itself into silence.
+
+But alongside that certainty, three more modules (bitcrush, ring modulation, and wow/flutter) get recruited at random as you turn. Crank to 7 twice in a row and you'll get two different textures: same destination, different path. Crank down and the recruited modules release cleanly, no clicks, no surprises on the way back to zero.
+
+Found a sound you love? Hit CAPTURE. It saves the exact state, not just the knob position, but which turn produced it, so recalling it gives you back the identical sound, every time, not just something close.
+
+![CRANK at 2.5.](/lab/crank-at-2-5.webp)
+
+What's inside:
+
+- Distortion/clipping, bitcrush, ring modulator, and wow/flutter: four degradation modules, recruited semi-randomly as you crank
+- A single big crank knob as the primary control, flanked by the individual module parameters for anyone who wants to go deeper
+- A built-in preset library (CAPTURE / recall)
+- A safety limiter: CRANK wants to surprise you, not blow out your speakers
+- Full-screen strain gauge and output scope that crack and tear as you push past 8
+
+VST3 + Audio Unit, macOS 11+, Apple Silicon and Intel.
+
+**$5. [Get CRANK on itch.io](https://willkline.itch.io/crank)**
+
+## No. 2: REFLECTOR
+
+![REFLECTOR inside the Stone Room.](/lab/reflector-stone-room.webp)
+
+REFLECTOR puts a listener and a sound source inside a real 3D shape, and lets you hear genuine physics-based reflections bounce between them. It's not a conventional reverb algorithm but real geometry: pick a shape, place two points inside it, and REFLECTOR calculates how sound actually bounces off every wall between them.
+
+Pick from 14 hand-picked crystals up front (stone rooms, crystal caves, cathedrals, a jagged "thorn" star), or dig into the full catalog of 132 real polyhedra (every Platonic solid, every Archimedean solid, prisms, antiprisms, and all 92 Johnson solids) if you want to go deep.
+
+![REFLECTOR inside The Thorn, a jagged star.](/lab/reflector-thorn.webp)
+
+Drag YOU and the SOUND anywhere inside the shape (a corner, dead center, right up against a wall) and the reflection pattern changes completely. Add a second or third ear to hear the space from more than one position at once. Hit SHAKE for an instant surprise. Resize the whole crystal from a hand-sized trinket to a giant cavern.
+
+Found a space you love? Hit CAPTURE to save it to your library, exactly like CRANK.
+
+![REFLECTOR inside the Cathedral.](/lab/reflector-cathedral.webp)
+
+What's inside:
+
+- 14 curated shapes up front, 132 real polyhedra total (every Platonic and Archimedean solid, prisms, antiprisms, all 92 Johnson solids)
+- Drag-to-position listener and source, anywhere inside the shape, with up to 3 ears
+- SHAKE for instant random placement; adjustable size from hand-sized to room-sized to vast
+- Four wall materials (stone, wood, velvet, foam) with real frequency-dependent reflection
+- A small rotating 3D reference view so you always know what shape you're actually standing inside
+- A built-in preset library (CAPTURE / recall)
+- A built-in limiter for safety
+
+VST3 + Audio Unit, macOS 11+, Apple Silicon and Intel.
+
+**$5. [Get REFLECTOR on itch.io](https://willkline.itch.io/reflector)**
 `,
   tech: "RNBO, JUCE, Max/MSP",
   url: null,

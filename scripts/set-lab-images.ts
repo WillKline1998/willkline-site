@@ -4,9 +4,10 @@
 // Images are static files in public/lab/, 16:9 so cards line up, referenced by path (same as Album.coverUrl and
 // public/covers). Only real material: live-site captures, the project's own README screenshots, the site's own art.
 // Woodshed has none on purpose: its repo is private and it's an unannounced teaser (Will hasn't shown it yet).
-// STANDING PRINCIPLE (Will): Lab entries never include price/store links/commerce framing — lab = educational
-// showcase only, product pages are the place for that. No prices, no itch.io/Gumroad/store URLs, no "buy"/"for sale";
-// `url` is only ever a live demo or free project page. This holds after release too, not just while unreleased.
+// STANDING PRINCIPLE (Will, refined Nov 30): the Lab is an educational showcase, not a storefront. A shipped product
+// MAY get one plain text line with its price and a link to its listing ("$5. Get it on itch.io"). NO embedded
+// checkout/buy widget, no sales pitch, no pricing tiers/bundles or "economic decision-making" on the Lab; a dedicated
+// commerce page is the place for those. `url` stays a live demo or free project page.
 import "dotenv/config";
 import { db } from "../src/lib/db";
 
