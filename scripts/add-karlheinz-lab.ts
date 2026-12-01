@@ -2,7 +2,9 @@
 // update the entry as the project grows (the Lab card is a snapshot, not a changelog).
 // karlheinz is always lowercase (after Karlheinz Stockhausen). This entry began as the "polymetric sequencer"
 // teaser (slug polymetric-sequencer); the first run moves that row to the new slug, and next.config.ts redirects
-// the old URL. No live link: it isn't released yet.
+// the old URL. Released and live on itch.io Nov 30 (own distinct graphite/bone/brass branding, not Black Box
+// Suite); karlheinz is NOT part of the suite, it's where the suite's unmasterable-element idea came from (see the
+// suite's own Lab entry). `url` stays null per the standing rule below — the itch.io link is the inline text line.
 // Tech chips follow the Lab rule: the tools karlheinz is made of, not the tools used to build it.
 // Images are static files in public/lab/ (hero = imageUrl; the others sit inline in the body).
 // STANDING PRINCIPLE (Will, refined Nov 30): the Lab is an educational showcase, not a storefront. A shipped product
@@ -14,9 +16,9 @@ import { db } from "../src/lib/db";
 
 const entry = {
   title: "karlheinz",
-  status: "BUILDING",
+  status: "LIVE",
   description:
-    "A polymetric sampler and drum machine for Ableton Live, where every track loops on its own clock. Named after Karlheinz Stockhausen. Getting ready for release.",
+    "A polymetric sampler and drum machine for Ableton Live, where every track loops on its own clock. Named after Karlheinz Stockhausen. Released on itch.io.",
   body: `## What it is
 
 karlheinz is a Max for Live instrument for writing music in more than one time at once. Every track loops on its own clock. One track can run a 3-beat pattern against another's 2, or two recordings can loop at 15 and 16 seconds and slowly slide through each other, the way Steve Reich's tape pieces do.
@@ -79,9 +81,11 @@ This is where I started on something I'm especially interested in: a non-determi
 
 The instrument is one big Max patch, roughly 8,500 objects, with small JavaScript helpers inside Max drawing the lanes, waveforms and sync rings. The visualizer is drawn with Jitter and runs as its own app, talking to the instrument over OSC, so drawing it can never throw off the timing of the loops.
 
-## Getting it ready to release
+## Getting it
 
-What's left is mostly packaging: a full test pass inside Live, a release build of the device, and bundling samples so a shared Live Set doesn't lose its sounds.
+karlheinz ships as one self-contained, frozen .amxd device: no installer, no extra folders, no plug-in scan. Drag it onto a MIDI track in Live 12 (Suite, or Standard with the Max for Live add-on) and press play; a starter beat plays right away.
+
+**$5. [Get karlheinz on itch.io](https://willkline.itch.io/karlheinz)**
 `,
   tech: "Max/MSP, Max for Live, Jitter",
   url: null,
