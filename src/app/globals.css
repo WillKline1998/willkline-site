@@ -280,11 +280,26 @@ a:hover { text-decoration: underline; }
 .lab-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--radius) * 0.6); margin-bottom: 0.4rem; background: var(--panel); }
 .lab-hero { margin: 1.2rem 0 1.6rem; }
 .lab-hero img { width: 100%; max-height: none; }
+
+/* Product page (/black-box-suite): the commerce side of the suite, kept out of the Lab. Mobile-first. */
+.product-jump { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1rem; }
+.product-jump a { display: inline-block; padding: 0.6rem 0; }
+.product { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.product-head { display: grid; gap: 1rem; margin: 1rem 0 1.4rem; }
+.product-cover { display: block; width: 100%; max-width: 315px; height: auto; border-radius: var(--radius); }
+.product-tagline { font-size: 1.1em; margin: 0 0 1rem; }
+.itch-widget iframe { display: block; width: 100%; max-width: 552px; height: 167px; border: 0; }
+.product-shots { display: grid; gap: 0.8rem; margin: 0 0 1.4rem; }
+.product-shots img { width: 100%; max-height: none; }
+@media (min-width: 768px) {
+  .product-head { grid-template-columns: 240px 1fr; align-items: start; }
+  .product-shots { grid-template-columns: repeat(3, 1fr); }
+}
 /* Long Lab names (THE BLACK BOX SUITE) shrink to stay on one line; the page sets --title-fit (≈ width in ems) on
    the h1 only when the name is long. Pop art has its own, stronger rule (band + circle) further down. */
-.lab-detail .page-title[style] { font-size: min(clamp(2.2rem, 9vw, 3.4rem), calc((100vw - 3rem) / var(--title-fit))); }
+:is(.lab-detail, .product-page) .page-title[style] { font-size: min(clamp(2.2rem, 9vw, 3.4rem), calc((100vw - 3rem) / var(--title-fit))); }
 @media (min-width: 768px) {
-  .lab-detail .page-title[style] { font-size: min(clamp(2.2rem, 9vw, 3.4rem), calc((min(100vw - var(--nav-width) - 4rem, 760px - 4rem)) / var(--title-fit))); }
+  :is(.lab-detail, .product-page) .page-title[style] { font-size: min(clamp(2.2rem, 9vw, 3.4rem), calc((min(100vw - var(--nav-width) - 4rem, 760px - 4rem)) / var(--title-fit))); }
 }
 .lab-desc { margin: 0; }
 .lab-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: auto 0 0; padding-top: 0.3rem; }
@@ -609,7 +624,7 @@ html[data-theme="pop-art"] .site-main:has(.cleanup) { --title-fit: 7.8; }
 html[data-theme="pop-art"] .site-main:has(.wall-page) { --title-fit: 9.8; }
 html[data-theme="pop-art"] .page .page-title:not(.album-detail .page-title) { font-size: max(1.7rem, min(clamp(2.6rem, 11vw, 5rem), calc(var(--title-room) / var(--title-fit)))); }
 /* Long Lab names (the page sets --title-fit on the h1) may go below the 1.7rem floor on small phones to stay one line. */
-html[data-theme="pop-art"] .page.lab-detail .page-title[style] { font-size: max(1.2rem, min(clamp(2.6rem, 11vw, 5rem), calc(var(--title-room) / var(--title-fit)))); }
+html[data-theme="pop-art"] .page:is(.lab-detail, .product-page) .page-title[style] { font-size: max(1.2rem, min(clamp(2.6rem, 11vw, 5rem), calc(var(--title-room) / var(--title-fit)))); }
 html[data-theme="pop-art"] .home-title { font-size: max(1.7rem, min(clamp(2.4rem, 9vw, 4.4rem), calc(var(--title-room) / var(--title-fit)))); }
 /* A Warhol "shadow" block under every page title: a pink bar offset behind the type. */
 html[data-theme="pop-art"] :is(.page-title, .home-title) {

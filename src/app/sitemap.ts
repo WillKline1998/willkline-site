@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: BASE, changeFrequency: "weekly", priority: 1 },
     ...sections.map((s) => ({ url: BASE + s.href })),
+    { url: `${BASE}/black-box-suite` }, // product page; not a nav section
     ...albums.map((a) => ({ url: `${BASE}/music/${a.slug}` })),
     ...posts.map((p) => ({ url: `${BASE}/writing/${p.slug}`, lastModified: p.updatedAt })),
     ...lab.map((p) => ({ url: `${BASE}/lab/${p.slug}`, lastModified: p.updatedAt })),
