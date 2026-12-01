@@ -85,6 +85,8 @@ The instrument is one big Max patch, roughly 8,500 objects, with small JavaScrip
 
 karlheinz ships as one self-contained, frozen .amxd device: no installer, no extra folders, no plug-in scan. Drag it onto a MIDI track in Live 12 (Suite, or Standard with the Max for Live add-on) and press play; a starter beat plays right away.
 
+The creature visualizer above didn't make the final cut, along with everything else described as "getting it ready" in earlier drafts of this page. What ships is the instrument: the sampler and drum machine.
+
 **$5. [Get karlheinz on itch.io](https://willkline.itch.io/karlheinz)**
 `,
   tech: "Max/MSP, Max for Live, Jitter",
