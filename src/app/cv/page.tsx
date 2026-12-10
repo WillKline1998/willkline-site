@@ -42,7 +42,7 @@ export default async function CvPage() {
         <>
           <p className="cv-summary">{cv.summary}</p>
 
-          <h2 className="cv-heading">Experience</h2>
+          <h2 className="cv-heading">Software engineering</h2>
           {cv.experience.filter((e) => e.title || e.org).map((e) => (
             <CvItem key={e.title + e.org} dates={e.dates} title={e.title} sub={e.org} meta={[e.location, e.note].filter(Boolean).join(" · ")}>
               {e.bullets.length > 0 && <ul className="cv-bullets">{e.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>}
