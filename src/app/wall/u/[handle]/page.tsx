@@ -15,9 +15,14 @@ export async function generateMetadata(props: PageProps<"/wall/u/[handle]">): Pr
   const { handle } = await props.params;
   const member = await db.user.findUnique({ where: { handle: handle.toLowerCase() }, select: { handle: true, name: true } });
   if (!member) return {};
-  const title = `${member.name || `@${member.handle}`} · Inspiration Wall`;
+  // The tab title gets the site's " · Will Kline" suffix, so it names the handle (Will's own page would otherwise
+  // read "Will Kline · Inspiration Wall · Will Kline"); the link preview names the person.
   const description = `Art and music @${member.handle} shared and saved on the Inspiration Wall.`;
-  return { title, description, openGraph: openGraph({ title, description }) };
+  return {
+    title: `@${member.handle} · Inspiration Wall`,
+    description,
+    openGraph: openGraph({ title: `${member.name || `@${member.handle}`} · Inspiration Wall`, description }),
+  };
 }
 
 // A member's public page: what they've shared + their saved collection.

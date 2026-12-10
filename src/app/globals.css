@@ -811,10 +811,13 @@ html[data-theme="pop-art"] .site-main:has(.lab-detail) { --lab-meta-h: 2.25rem; 
   html[data-theme="pop-art"] .site-main:has(.lab-detail) { --band: calc(8.25rem + var(--lab-meta-h)); }
 }
 /* Same for every other page that opens with a "← Back" link above its title (a member's page, a recipe, a
-   Writing post, the recipe/clean-up forms): the band grows by that line AND by the byline/date line right under
-   the title, so neither the title nor the byline sits on the black rule (the Writing date used to be struck
-   through by it on phones). */
-html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --back-h: 3.1rem; --band: calc(6.5rem + var(--back-h)); }
+   Writing post, the recipe/clean-up forms): the band grows by that line so the title stays inside it. The
+   byline/date right under the title becomes a white tag like the ledes, so where it meets the black rule it sits
+   on top of it instead of being struck through (the Writing date was, on phones). */
+html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --back-h: 1.6rem; --band: calc(6.5rem + var(--back-h)); }
+html[data-theme="pop-art"] .page > p.small:first-child + .page-title + :is(.post-date, .small.muted) {
+  display: table; position: relative; margin-top: 1rem; padding: 0.2rem 0.5rem; background: #fff; border: 2px solid var(--black); color: var(--black);
+}
 @media (min-width: 768px) {
   html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --band: calc(8.25rem + var(--back-h)); }
 }
