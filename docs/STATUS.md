@@ -2,6 +2,11 @@
 
 Newest first. Every work session ends with an entry: what changed, what's verified, what's next.
 
+## 2026-12-10 — Link-preview card in the site's real themes (pop art by default)
+- Done: `/opengraph-image` (what iMessage/LinkedIn/Slack show for willkline.net) was a plain white card with an orange bar. It is now drawn in the admin's default theme (`getDefaultTheme()`, the same SiteSetting the layout reads), so today it's pop art: gridded #fffbe6 paper, lime nav slab with the circle/square/triangle mark, orange header band on a black rule with the blue Warhol bar under WILL KLINE, the pink poster circle hanging off the rule, white lede tag, 3px black-ruled cards with colour tops and hard offset shadows, black/lemon WILLKLINE.NET slab. Demo mode and Original Design have their own cards (demo = its molten washes frozen still + the gradient name and THEME pill; Original = Quiet Studio paper, sidebar, accent tick, soft cards). All three: /og/pop-art, /og/demo, /og/original. Cards live in `src/lib/og-card.tsx`; fonts are the site's Geist/Geist Mono TTFs in `assets/og/`.
+- Verified: lint, tsc, build; `scripts/e2e_og.py` (3 cards are distinct 1200x630 PNGs; saving demo → original → pop art in /admin/theme changes `/opengraph-image` immediately each time) on a throwaway DB; live fetch after deploy.
+- Note: already-sent previews and platform caches (LinkedIn/Facebook keep scrapes for days) don't change when the default theme changes; LinkedIn Post Inspector / Facebook Sharing Debugger force a re-scrape.
+
 ## 2026-12-10 (overnight) — Pre-launch QA pass (whole site except /cv)
 - Found + fixed:
   - Lab entries with inline pictures (karlheinz, THE BLACK BOX SUITE) threw React hydration error #418 on every load: Markdown rendered `<figure>` inside `<p>`. Paragraphs holding an image are now a `<div class="md-p">` (also covers Writing).

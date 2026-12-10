@@ -1,26 +1,15 @@
-import { ImageResponse } from "next/og";
+import { OG_ALT, OG_SIZE, renderOgCard } from "@/lib/og-card";
+import { getDefaultTheme } from "@/lib/theme-setting";
 
-// The link-preview card shown when willkline.net is pasted into iMessage,
-// LinkedIn, Slack, etc. Drawn at build time in the Quiet Studio palette.
-export const alt = "Will Kline: bassist, composer, and software engineer";
-export const size = { width: 1200, height: 630 };
+// The link-preview card shown when willkline.net is pasted into iMessage, LinkedIn, Slack, etc. It is drawn in
+// whichever theme the admin has made the site's default (/admin/theme; pop art until changed), so a new
+// default changes the preview with no code change. Saving a new default revalidates the whole site (layout),
+// which includes this image; `revalidate` is the backstop. The cards themselves live in src/lib/og-card.tsx.
+export const alt = OG_ALT;
+export const size = OG_SIZE;
 export const contentType = "image/png";
+export const revalidate = 300;
 
-export default function OpenGraphImage() {
-  return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff", fontFamily: "sans-serif" }}>
-        <div style={{ width: 28, height: "100%", background: "#c2410c" }} />
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 96px", flex: 1 }}>
-          <div style={{ fontSize: 112, fontWeight: 700, color: "#111", letterSpacing: -4, lineHeight: 1 }}>Will Kline</div>
-          <div style={{ display: "flex", gap: 28, marginTop: 36, fontSize: 40, color: "#c2410c", textTransform: "uppercase", letterSpacing: 6 }}>
-            <span>Bassist</span><span style={{ color: "#ccc" }}>/</span><span>Composer</span><span style={{ color: "#ccc" }}>/</span><span>Engineer</span>
-          </div>
-          <div style={{ marginTop: 56, fontSize: 30, color: "#8a8a8a" }}>Music · CV · Writing · Lab · Inspiration Wall</div>
-          <div style={{ marginTop: 18, fontSize: 30, color: "#111" }}>willkline.net</div>
-        </div>
-      </div>
-    ),
-    size,
-  );
+export default async function OpenGraphImage() {
+  return renderOgCard(await getDefaultTheme());
 }
