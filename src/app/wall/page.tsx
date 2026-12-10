@@ -64,7 +64,7 @@ export default async function WallPage(props: PageProps<"/wall">) {
     <section className="page page-wide wall-page">
       <DemoBounce selector=".wall-filters a, .wall-sort a, .wall-share > summary" />
       <h1 className="page-title">Inspiration Wall</h1>
-      <p className="lede">Art and music that moves people. Share what inspires you, and save what inspires you here.</p>
+      <p className="lede">Art and music that moves people. Share what inspires you, and save other people&apos;s finds.</p>
       {sp.welcome === "1" && viewer && (
         <div className="admin-note" role="status">
           <p>Welcome{viewer.name ? `, ${viewer.name}` : ""}! You&apos;re in.</p>

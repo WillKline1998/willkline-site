@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The footer's "last updated" month, stamped at build time (every push to main is a deploy).
+  env: {
+    BUILD_MONTH: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "America/New_York" }),
+  },
   /* Album art is served locally from public/covers (scripts/fetch_catalog.py). */
   experimental: {
     // Admin uploads go through Server Actions (default limit 1MB). Vercel caps

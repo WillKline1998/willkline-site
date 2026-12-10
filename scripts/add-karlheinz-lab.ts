@@ -69,7 +69,7 @@ The interface is built to stay out of the way: a single presentation screen in g
 
 ## karlheinz, the creature
 
-The name belongs to two things on purpose. karlheinz is the instrument, and karlheinz is also the creature in its visualizer: a living, breathing sound mass floating in a 3D grid.
+The name was meant for two things. karlheinz is the instrument, and karlheinz was also going to be the creature in its visualizer: a living, breathing sound mass floating in a 3D grid. The visualizer didn't make it into the release, but this is how the prototype worked.
 
 You don't turn its knobs directly. Drag the body to turn it, and whichever side faces you gets wetter. Shift-drag to slash a line through it, and a slot-machine reel spins (longer for a faster slash) and lands on one of the instrument's real parameters. Where the line cuts through the body decides which tracks it hits, and the deeper the cut, the bigger the change. Left alone, it keeps breathing: reverb, delay and tone drift on their own, and they swing harder for a while after you've been cutting into it. One button undoes every slash and puts every knob back where you had it.
 
@@ -79,13 +79,13 @@ This is where I started on something I'm especially interested in: a non-determi
 
 ## How it's built
 
-The instrument is one big Max patch, roughly 8,500 objects, with small JavaScript helpers inside Max drawing the lanes, waveforms and sync rings. The visualizer is drawn with Jitter and runs as its own app, talking to the instrument over OSC, so drawing it can never throw off the timing of the loops.
+The instrument is one big Max patch, roughly 8,500 objects, with small JavaScript helpers inside Max drawing the lanes, waveforms and sync rings. The visualizer prototype was drawn with Jitter and ran as its own app, talking to the instrument over OSC, so drawing it could never throw off the timing of the loops.
 
 ## Getting it
 
 karlheinz ships as one self-contained, frozen .amxd device: no installer, no extra folders, no plug-in scan. Drag it onto a MIDI track in Live 12 (Suite, or Standard with the Max for Live add-on) and press play; a starter beat plays right away.
 
-The creature visualizer above didn't make the final cut, along with everything else described as "getting it ready" in earlier drafts of this page. What ships is the instrument: the sampler and drum machine.
+What ships is the instrument: the sampler and drum machine. The creature visualizer didn't make the final cut.
 
 **$5. [Get karlheinz on itch.io](https://willkline.itch.io/karlheinz)**
 `,

@@ -135,7 +135,7 @@ export const TECH: Record<string, TechInfo> = {
   },
   Jitter: {
     blurb:
-      "The video and 3D-graphics side of Max. It draws karlheinz's visualizer: the soft, breathing body you can turn and slice through.",
+      "The video and 3D-graphics side of Max. It drew the prototype of karlheinz's creature visualizer, a soft, breathing body you could turn and slice through. (The visualizer didn't ship.)",
   },
   RNBO: {
     blurb:

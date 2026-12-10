@@ -53,7 +53,7 @@ export async function AroundTheSite() {
       )}
 
       {album && (
-        <Box label="Latest release" href="/music">
+        <Box label={album.comingSoon ? "Coming soon" : "Latest release"} href="/music">
           <Link href={`/music/${album.slug}`} className="rail-release">
             {album.coverUrl && <Image src={album.coverUrl} alt="" width={72} height={72} className="rail-cover" />}
             <span>

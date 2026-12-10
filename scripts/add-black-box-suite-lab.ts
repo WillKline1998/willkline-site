@@ -54,13 +54,13 @@ Turning the crank always does two things for certain: volume and drive climb, ev
 
 But alongside that certainty, three more modules (bitcrush, ring modulation, and wow/flutter) get recruited at random as you turn. Crank to 7 twice in a row and you'll get two different textures: same destination, different path. Crank down and the recruited modules release cleanly, no clicks, no surprises on the way back to zero.
 
-Found a sound you love? Hit CAPTURE. It saves the exact state, not just the knob position, but which turn produced it, so recalling it gives you back the identical sound, every time, not just something close.
+Found a sound you love? Hit CAPTURE. It saves the exact state (not just the knob position, but which turn produced it), so recalling it gives you back the identical sound every time, not just something close.
 
 ![CRANK at 2.5.](/lab/crank-at-2-5.webp)
 
 What's inside:
 
-- Distortion/clipping, bitcrush, ring modulator, and wow/flutter: four degradation modules, recruited semi-randomly as you crank
+- Distortion/clipping, bitcrush, ring modulator, and wow/flutter: four degradation modules. Drive always climbs as you crank; the other three are recruited at random
 - A single big crank knob as the primary control, flanked by the individual module parameters for anyone who wants to go deeper
 - A built-in preset library (CAPTURE / recall)
 - A safety limiter: CRANK wants to surprise you, not blow out your speakers
@@ -76,7 +76,7 @@ VST3 + Audio Unit, macOS 11+, Apple Silicon and Intel.
 
 REFLECTOR puts a listener and a sound source inside a real 3D shape, and lets you hear genuine physics-based reflections bounce between them. It's not a conventional reverb algorithm but real geometry: pick a shape, place two points inside it, and REFLECTOR calculates how sound actually bounces off every wall between them.
 
-Pick from 14 hand-picked crystals up front (stone rooms, crystal caves, cathedrals, a jagged "thorn" star), or dig into the full catalog of 132 real polyhedra (every Platonic solid, every Archimedean solid, prisms, antiprisms, and all 92 Johnson solids) if you want to go deep.
+Choose from 14 hand-picked crystals up front (stone rooms, crystal caves, cathedrals, a jagged "thorn" star), or dig into the full catalog of 132 real polyhedra (every Platonic solid, every Archimedean solid, prisms, antiprisms, and all 92 Johnson solids) if you want to go deep.
 
 ![REFLECTOR inside The Thorn, a jagged star.](/lab/reflector-thorn.webp)
 

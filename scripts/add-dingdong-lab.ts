@@ -14,7 +14,7 @@ const entry = {
     "A small AI creature who lives on this site. He wakes up every morning, works on his ears a little, reads the words visitors leave him, and sometimes asks for things.",
   body: `## What it is
 
-DingDong is an AI creature who lives at [willkline.net/dingdong](/dingdong). Every morning at 9 he wakes up, practises one thing about listening, writes in his diary, and makes a small tune.
+DingDong is an AI creature who lives at [willkline.net/dingdong](/dingdong). Every morning at 9 he wakes up, practices one thing about listening, writes in his diary, and makes a small tune.
 
 He starts with almost nothing. First he only hears pulse, then pitch, then intervals, and each new stage unlocks only when he's ready. Over time he's meant to grow real taste of his own.
 

@@ -75,7 +75,7 @@ export default async function CleanupPage(props: PageProps<"/cleanup">) {
       <h2 className="section-label">How it works</h2>
       <ul className="cleanup-how">
         <li><strong>Draw it.</strong> Tap the corners you walked and the line follows the streets, or draw freehand across a park or trail.</li>
-        <li><strong>Keep your home private.</strong> The first and last {HIDE_ENDS_M} m of every route are cut off before anything is saved, and you can keep any clean-up fully private.</li>
+        <li><strong>Keep your home private.</strong> By default, the first and last {HIDE_ENDS_M} m of every route are cut off before anything is saved, and you can keep any clean-up fully private.</li>
         <li><strong>Watch it add up.</strong> Everyone&apos;s miles count toward one total.</li>
       </ul>
       <p className="small muted">Map: © OpenStreetMap contributors, tiles by OpenFreeMap; street routing by the OpenStreetMap community (FOSSGIS). Distances are measured along the line you draw.{process.env.CONTACT_EMAIL ? <> Questions about this map: <a href={`mailto:${process.env.CONTACT_EMAIL}`}>{process.env.CONTACT_EMAIL}</a>.</> : null}</p>

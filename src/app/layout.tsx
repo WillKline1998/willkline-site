@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <main>{children}</main>
               <footer className="site-footer">
                 © {new Date().getFullYear()} Will Kline ·{" "}
-                <span className="last-updated">last updated October 2026</span>
+                <span className="last-updated">last updated {process.env.BUILD_MONTH}</span>
               </footer>
             </div>
           </div>
