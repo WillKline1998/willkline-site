@@ -833,7 +833,7 @@ html[data-theme="pop-art"] .site-main:has(.lab-detail) { --lab-meta-h: 2.25rem; 
    gap-to-rule varies with how tall the (variable-length) title above it renders. */
 html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --back-h: 1.6rem; --band: calc(6.5rem + var(--back-h)); }
 html[data-theme="pop-art"] .page > p.small:first-child + .page-title + :is(.post-date, .small.muted) {
-  display: table; position: relative; margin-top: 2.5rem; padding: 0.2rem 0.5rem; background: #fff; border: 2px solid var(--black); color: var(--black);
+  display: table; position: relative; margin-top: 4.3rem; padding: 0.2rem 0.5rem; background: #fff; border: 2px solid var(--black); color: var(--black);
 }
 @media (min-width: 768px) {
   html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --band: calc(8.25rem + var(--back-h)); }
@@ -857,11 +857,11 @@ html[data-theme="pop-art"] .site-main:has(.cleanup) { --sec: var(--blue); --sec2
 html[data-theme="pop-art"] .site-main:has(.dd-feed, .dd-studio) { --sec: var(--pink); --sec2: var(--blue); }
 html[data-theme="pop-art"] .site-main:has(.cv, .post-list, .markdown) { --sec: var(--blue); --sec2: var(--lime); }
 /* On the blue fields the title needs to stay black-on-pink (it does via its own bar); the lede sits on colour, so white-backed. */
-html[data-theme="pop-art"] .cv-contact { background: #fff; border: 2px solid var(--black); padding: 0.2rem 0.75rem; width: fit-content; max-width: 100%; box-sizing: border-box; box-shadow: var(--shadow-sm); margin-top: -0.57rem; }
+html[data-theme="pop-art"] .cv-contact { background: #fff; border: 2px solid var(--black); padding: 0.2rem 0.75rem; width: fit-content; max-width: 100%; box-sizing: border-box; box-shadow: var(--shadow-sm); margin-top: -0.21rem; }
 html[data-theme="pop-art"] .cv-contact a { color: var(--black); }
 /* Fully separate from the black rule (it was starting exactly at the rule) rather than straddling it —
    this is page content (search/filter controls), not a declarative label like the ledes above. */
-html[data-theme="pop-art"] .writing-controls { margin-top: 1.75rem; }
+html[data-theme="pop-art"] .writing-controls { margin-top: 2.25rem; }
 /* Straddle the black rule the same amount the home page's lede does by itself (home needs no help —
    restored right below) — these all land exactly at the rule with no reduction, so a flat margin cut works
    for all of them uniformly. */
