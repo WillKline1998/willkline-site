@@ -4,10 +4,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { db } from "@/lib/db";
 import { sendEmail, SITE_URL } from "@/lib/email";
 import { emailField, parse } from "@/lib/validation";
+import { hit, HOUR, visitorKey } from "@/lib/rate-limit";
 
 export type ForgotState = { sent?: boolean; error?: string };
 
-const HOUR = 3600_000;
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 
 export async function requestReset(_prev: ForgotState, form: FormData): Promise<ForgotState> {
@@ -15,6 +15,9 @@ export async function requestReset(_prev: ForgotState, form: FormData): Promise<
   const parsed = parse(emailField, form.get("email") ?? "");
   if (parsed.error !== undefined) return { error: parsed.error };
   const email = parsed.data;
+  // Stops one connection from using this form to mail-bomb a list of members.
+  if ((await hit(`forgot:ip:${await visitorKey()}`, HOUR)) > 5)
+    return { error: "Too many reset requests from this connection. Try again in an hour." };
 
   // Same answer whether or not the account exists, so this can't be used to
   // check who has an account.

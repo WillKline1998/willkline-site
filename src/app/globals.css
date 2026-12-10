@@ -71,6 +71,18 @@ a:hover { text-decoration: underline; }
 }
 .nav-menu { display: none; padding: 0.5rem 0 0.75rem; }
 .site-nav[data-open="true"] .nav-menu { display: block; }
+/* Phones: the open menu is part of a sticky bar, so anything below the fold could never
+   be scrolled to, and the pinned THEME button sits over the bottom-left corner. Let the
+   menu scroll inside the screen and end with room for the button, and put the account
+   corner (Log in / Join, or @handle / Account / Log out) first, where a thumb finds it. */
+@media (max-width: 767px) {
+  .site-nav[data-open="true"] .nav-menu {
+    display: flex; flex-direction: column;
+    max-height: calc(100dvh - 4.5rem); overflow-y: auto; overscroll-behavior: contain;
+    padding-bottom: calc(0.75rem + 48px + 1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  .nav-menu .nav-foot { order: -1; margin: 0 0 0.25rem; }
+}
 @media (min-width: 768px) {
   .site-nav {
     width: var(--nav-width); flex-shrink: 0;
@@ -473,6 +485,8 @@ input[type=file]::file-selector-button {
 input[type=file]::file-selector-button:hover { filter: brightness(1.1); }
 input[type=file]:focus-visible::file-selector-button { outline: 2px solid var(--ink); outline-offset: 2px; }
 .admin-note { padding: 0.6rem 0.9rem; border-left: 3px solid var(--accent); background: var(--panel); font-size: 0.9em; }
+.admin-note > p { margin: 0; }
+.admin-note > p + p { margin-top: 0.4rem; }
 
 /* Music */
 .album-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1.25rem 1rem; }

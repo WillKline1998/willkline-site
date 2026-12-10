@@ -65,7 +65,16 @@ export default async function WallPage(props: PageProps<"/wall">) {
       <DemoBounce selector=".wall-filters a, .wall-sort a, .wall-share > summary" />
       <h1 className="page-title">Inspiration Wall</h1>
       <p className="lede">Art and music that moves people. Share what inspires you, and save what inspires you here.</p>
-      {sp.welcome === "1" && <p className="admin-note">Welcome{viewer?.name ? `, ${viewer.name}` : ""}! Share your first find below.</p>}
+      {sp.welcome === "1" && viewer && (
+        <div className="admin-note" role="status">
+          <p>Welcome{viewer.name ? `, ${viewer.name}` : ""}! You&apos;re in.</p>
+          <p className="small">
+            Share your first find below; it&apos;ll show on <Link href={`/wall/u/${viewer.handle}`}>your page</Link> too. You can also post a{" "}
+            <Link href="/recipes/new">recipe</Link> or log a <Link href="/cleanup/new">clean-up</Link>. Settings live under{" "}
+            <Link href="/account">Account</Link>.
+          </p>
+        </div>
+      )}
 
       {viewer ? (
         <>

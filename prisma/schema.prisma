@@ -50,6 +50,18 @@ model PasswordReset {
   @@index([userId, createdAt])
 }
 
+// Fixed-window counters for abuse brakes (failed logins, sign-ups, reset requests).
+// Kept in the database, not in memory: on Vercel each function instance has its
+// own memory and every deploy starts fresh, so an in-memory counter barely brakes.
+// IP-based keys hold a salted hash, never the address. Expired rows are pruned.
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}
+
 // Login sessions. The cookie holds a random token; only its SHA-256 hash is
 // stored, so a leaked database can't be used to log in.
 model Session {

@@ -18,7 +18,37 @@ export function kindFromUrl(url: string): WallKind {
 
 export const HANDLE = /^[a-z0-9_]{3,20}$/;
 
-export const LIMITS = { postsPerDay: 10, signupsPerHour: 20, title: 120, note: 500 };
+/** Handles nobody can take: they'd read as the site itself speaking. */
+export const RESERVED_HANDLES = new Set([
+  "admin",
+  "administrator",
+  "root",
+  "staff",
+  "mod",
+  "moderator",
+  "support",
+  "help",
+  "official",
+  "system",
+  "will",
+  "willk",
+  "wkline",
+  "willkline",
+  "williamkline",
+  "owner",
+  "webmaster",
+  "null",
+  "undefined",
+  "me",
+]);
+
+/** Display names / handles that would pass for Will himself ("Will Kline", "will_kline_official"…). */
+export function looksLikeWill(s: string) {
+  const flat = s.toLowerCase().replace(/[^a-z]/g, "");
+  return flat.includes("willkline") || flat.includes("williamkline");
+}
+
+export const LIMITS = { postsPerDay: 10, signupsPerHour: 60, signupsPerVisitorHour: 3, title: 120, note: 500 };
 
 /** "open" | "closed". Admin toggles this; closed by default until Will decides. */
 export async function signupsOpen() {

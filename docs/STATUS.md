@@ -2,6 +2,12 @@
 
 Newest first. Every work session ends with an entry: what changed, what's verified, what's next.
 
+## 2026-12-09 — Member accounts: public-launch pass
+- Done: persisted abuse brakes (`RateLimit` table, migration `20261210005920_rate_limit`) for login (per email + per connection), sign-up (per connection; site-wide cap 20 → 60/h) and forgot-password; reset lifts a lockout. Reserved handles/names (no posing as Will). New /account page (name, password, delete account incl. uploads). Sign-up copy now describes the whole membership (Wall, recipes, Cleanup Map); welcome note links your page, recipe, clean-up and Account; nav corner shows "Log in · Join" when sign-ups are open and "@handle · Account · Log out" when signed in; login page only offers sign-up while open. Phone menu bug fixed: Log in/Log out were under the THEME button (iPhone 13) or unreachable below the fold (iPhone SE); the menu now scrolls and puts the account links first.
+- Verified: lint/tsc/build; new `scripts/e2e_accounts.py` ALL PASS (phone menu reachability on iPhone 13/SE, no sideways scroll on auth pages, reserved names, per-connection sign-up limit, DB lockout + reset lifting it, /account name/password/delete incl. file removal); e2e_wall + e2e_admin ALL PASS; responsive audit 0 issues (now incl. /account); screenshots in pop art + Original Design inspected.
+- Not changed: production `wall_signups` is still unset = CLOSED. Will opens it in /admin/wall when he's ready to post.
+- Next: Will's call on opening sign-ups, a home-page notice announcing membership (his bulletin board), and whether he ever wants paid tiers (none built).
+
 ## 2026-11-30 — Lab: THE BLACK BOX SUITE gets full CRANK + REFLECTOR sections (shipped, $5 link each)
 - Done: CRANK (No. 1) and REFLECTOR (No. 2) shipped on itch.io today. `scripts/add-black-box-suite-lab.ts` now gives both full sections (text follows the live itch.io listings; inline images = the listings' own screenshots in `public/lab/` — `crank-at-2-5.webp`, `reflector-stone-room/thorn/cathedral.webp` — plus the existing `crank-suite-at-11.webp`), each ending with one plain line "**$5. Get <NAME> on itch.io**". Status "In progress" + "Live"; description says CRANK and REFLECTOR are the first two. Products stay sections of the suite entry (Nov 29 rule), not their own Lab pages.
 - Rule change (Will, Nov 30): a Lab entry MAY name the price and link the listing; still no embedded checkout/buy widget or "economic decision-making" (DECISIONS.md; header comments of every lab script updated).

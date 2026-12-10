@@ -54,6 +54,7 @@ def signup(pg, m, wait=3.3, honeypot=False):
 
 
 previous_mode = sql_value("""SELECT value FROM "SiteSetting" WHERE key = 'wall_signups';""")
+sql("""DELETE FROM "RateLimit";""")  # local runs share one "connection": start under the per-IP sign-up limit
 subprocess.run(["npm", "run", "-s", "admin:create"], cwd=ROOT, check=True, capture_output=True,
                env={**os.environ, "ADMIN_EMAIL": ADMIN, "ADMIN_PASSWORD": APW})
 try:
@@ -78,7 +79,7 @@ try:
         check(sql_value(f"""SELECT count(*) FROM "User" WHERE email = '{A['email']}';""") == "0", "honeypot blocks sign-up")
         signup(a, A); a.wait_for_url("**/wall?welcome=1")
         check(a.get_by_text("Welcome, Ada Test").count() == 1, "member A signs up and lands on the Wall")
-        check(any("New Wall member: @e2e_ada" in e["subject"] for e in emails(ADMIN)), "admin is emailed about the new member")
+        check(any("New member: @e2e_ada" in e["subject"] for e in emails(ADMIN)), "admin is emailed about the new member")
         signup(bo, {**B, "handle": A["handle"]}); bo.wait_for_selector(".form-error")
         check("taken" in bo.locator(".form-error").inner_text(), "duplicate handle rejected")
         signup(bo, B); bo.wait_for_url("**/wall?welcome=1")

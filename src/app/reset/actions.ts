@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { hashPassword } from "@/lib/auth";
+import { clearLimit } from "@/lib/rate-limit";
 import { parse, passwordField, textFields } from "@/lib/validation";
 import { z } from "zod";
 
@@ -34,11 +35,13 @@ export async function resetPassword(_prev: ResetState, form: FormData): Promise<
   const claimed = await db.passwordReset.updateMany({ where: { id: row.id, usedAt: null }, data: { usedAt: new Date() } });
   if (claimed.count !== 1) return { error: "This link was already used. Request a new one." };
 
-  await db.$transaction([
-    db.user.update({ where: { id: row.userId }, data: { passwordHash: await hashPassword(password) } }),
+  const [user] = await db.$transaction([
+    db.user.update({ where: { id: row.userId }, data: { passwordHash: await hashPassword(password) }, select: { email: true } }),
     // Log out everywhere: whoever knew the old password loses access.
     db.session.deleteMany({ where: { userId: row.userId } }),
     db.passwordReset.deleteMany({ where: { userId: row.userId, usedAt: null } }),
   ]);
+  // Proving you own the inbox lifts any wrong-password lock on the account.
+  await clearLimit(`login:email:${user.email}`);
   redirect("/login?reset=1");
 }

@@ -33,6 +33,7 @@ export default async function MemberPage(props: PageProps<"/wall/u/[handle]">) {
       <p className="small"><Link href="/wall">← Inspiration Wall</Link></p>
       <h1 className="page-title">{member.name || `@${member.handle}`}</h1>
       <p className="lede">@{member.handle}{isMe && " · this is your page; share the link!"}</p>
+      {isMe && <p className="small muted"><Link href="/account">Account settings</Link></p>}
 
       <h2 className="section-label">Collection ({savedRows.length})</h2>
       {savedRows.length === 0 ? <p className="muted">Nothing saved yet.</p> : (
