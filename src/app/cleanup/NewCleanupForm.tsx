@@ -5,7 +5,11 @@ import { RouteDrawer } from "@/components/RouteDrawer";
 import { HIDE_ENDS_M as HIDE_M, type LngLat } from "@/lib/geo";
 import { createCleanup, type CleanupState } from "./actions";
 
+// The latest day the server accepts (it checks in UTC, which is never behind anyone in the Americas).
 const today = () => new Date().toISOString().slice(0, 10);
+// The default is the day it is in Cleveland: in the evening, UTC is already tomorrow, and the form used to
+// suggest a day that hadn't happened yet. Pinned to one zone so the server render and the browser agree.
+const localToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
 export function NewCleanupForm() {
   const [state, action, pending] = useActionState<CleanupState, FormData>(createCleanup, {});
@@ -21,7 +25,7 @@ export function NewCleanupForm() {
       <input type="hidden" name="route" value={JSON.stringify(line)} />
       <label>Name this clean-up<input type="text" name="title" required maxLength={80} defaultValue={v?.title} placeholder="Rocky River, north bank" /></label>
       <div className="cleanup-pair">
-        <label>The day<input type="date" name="cleanedOn" required max={today()} defaultValue={v?.cleanedOn || today()} /></label>
+        <label>The day<input type="date" name="cleanedOn" required max={today()} defaultValue={v?.cleanedOn || localToday()} /></label>
         <label>Bags filled (optional)<input type="number" name="bags" min={0} max={500} inputMode="numeric" defaultValue={v?.bags ?? "0"} /></label>
       </div>
       <label>Anything to add? (optional)<textarea name="note" rows={3} maxLength={400} defaultValue={v?.note} placeholder="What you found, who came along, where the bags went." /></label>

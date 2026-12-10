@@ -191,6 +191,7 @@ try:
         # Delete your own.
         page.goto(f"{BASE}/cleanup/mine")
         check("private" in page.locator(".cleanup-mine", has_text="E2E private walk").inner_text(), "your clean-ups page lists the private one, marked private")
+        page.once("dialog", lambda d: d.accept())  # Delete asks first
         page.locator(".cleanup-mine", has_text="E2E private walk").get_by_role("button", name="Delete").click()
         page.wait_for_selector("text=Deleted.")
         check(sql_value("""SELECT count(*) FROM "Cleanup" WHERE title='E2E private walk'""") == "0", "delete removes it")

@@ -6,6 +6,7 @@ import { currentUser } from "@/lib/auth";
 import { dateTime } from "@/lib/dates";
 import { excerpt } from "@/lib/excerpt";
 import { openGraph } from "@/lib/seo";
+import { titleFit } from "@/lib/title-fit";
 import { Markdown } from "@/components/Markdown";
 import { LeadMedia } from "@/components/LeadMedia";
 
@@ -38,7 +39,9 @@ export default async function PostPage(props: PageProps<"/writing/[slug]">) {
     <article className="page">
       <p className="small"><Link href="/writing">← Writing</Link></p>
       {!post.published && <p className="admin-note">Draft: only you can see this. <Link href={`/admin/writing/${post.id}`}>Edit</Link></p>}
-      <h1 className="page-title">{post.title}</h1>
+      <h1 className="page-title fit" style={titleFit(post.title)}>
+        {post.title}
+      </h1>
       {post.publishedAt && <p className="post-date"><time dateTime={post.publishedAt.toISOString()}>{dateTime(post.publishedAt)}</time></p>}
       <LeadMedia kind={post.mediaKind} url={post.mediaUrl} alt={post.title} />
       <Markdown lineBreaks>{post.body}</Markdown>

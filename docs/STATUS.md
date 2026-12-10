@@ -2,6 +2,22 @@
 
 Newest first. Every work session ends with an entry: what changed, what's verified, what's next.
 
+## 2026-12-10 (overnight) — Pre-launch QA pass (whole site except /cv)
+- Found + fixed:
+  - Lab entries with inline pictures (karlheinz, THE BLACK BOX SUITE) threw React hydration error #418 on every load: Markdown rendered `<figure>` inside `<p>`. Paragraphs holding an image are now a `<div class="md-p">` (also covers Writing).
+  - Demo mode slid sideways on phones/tablets (+30–80px on /wall, /bio, /lab, /cleanup, /media; /cleanup pages at 768): the spinning backdrops poked past the edge. `.site-main { overflow-x: clip }` under demo, ≤1023px.
+  - /cleanup on phones: "Pause spin"/"Flat map" sat on top of the map's attribution links; they're a row under the map now (desktop unchanged).
+  - /recipes: a comment lost its opening `/*` in October, so the whole `.recipe-grid` rule was dropped (cards touched, no grid on desktop). Restored.
+  - Pop-art titles crossing the band's black rule: 404 ("WRONG NOTE."), /forgot, /reset, and pages with a "← Back" link above the title (recipe, member page, Writing post, recipe/clean-up forms), where the byline/date was struck through by the rule. Back-link pages get a taller band (`--back-h`); recipe names, member names, Writing titles and the form titles shrink to fit like Lab names (`src/lib/title-fit.ts`, `.page-title.fit`).
+  - Delete (Wall post, recipe, clean-up) and Report (Wall, recipe) were one tap with no undo; they now ask first (`ConfirmButton`, the browser's confirm). The Wall shows "Reported" after you report a post (it gave no feedback before).
+  - Wall card dates were in UTC (evening posts showed tomorrow); the clean-up form defaulted to tomorrow's date in the evening. Both use America/New_York now.
+  - Small tap targets on phones: home notice links and rail headings, songbook breadcrumbs (~16–19px tall) get padded hit areas.
+  - Link previews: /music, /lab, /wall get their own descriptions (their ledes); member pages get "Name · Inspiration Wall" + a description. /favicon.ico 404'd; it now serves the icon.
+  - e2e_dingdong failed at random on chord days (notes on the same beat fire in any order); it now compares beats in order and pitches per beat as a set.
+  - Five Deezer album links were dead (Deezer dropped the albums: consumption, thoughts in isolation, THE ARTS, Senta, Close Your Eyes.). Removed from seed-data and from production (one-off script, not committed).
+- Verified: lint, tsc, build; all 10 e2e suites pass before and after (e2e_wall/recipes/cleanup now accept the confirm dialog, and e2e_wall checks cancel + "Reported"); Playwright sweep of 32 pages × pop art/demo/Original × 375/390/768/1366: 0 sideways scroll, 0 page errors, 0 broken images; header audit of the fixed pages clean; responsive_audit.py 0 issues; member edge cases (60-char emoji name, 120-char unbroken title, 500-char note, `<script>` text, 100-char recipe name, cross-account edit → 404, logged-out redirects, report/save, delete account) on a throwaway DB, all test data removed.
+- Left for Will: see the QA report (home "Accounts are open" notice vs. sign-ups still closed; very long user titles still wrap below the pop-art band; OG card still in the old orange design).
+
 ## 2026-12-09 (late) — Copy-edit pass over Will's own writing (CV excluded)
 - Done (code, 76ae922): footer "last updated" is stamped at build time (was hard-coded "October 2026"); home rail labels an unreleased album "Coming soon" instead of "Latest release"; Wall lede; Cleanup "How it works" says end-trimming is the default (it's optional); Jitter chip says the visualizer didn't ship; lab add-scripts (karlheinz, DingDong, Black Box Suite) carry the same text fixes as prod.
 - Done (prod data, one-off script, deleted): bio (bow sentence, Lab tense), bio/home photo alt text, 8 album liner notes (grammar/clarity only), 4 Lab bodies (karlheinz visualizer clarity, CRANK module list consistency, Lighthouse claim made accurate, willkline.net entry gains a "More corners" bullet), one media title (Chautauqua Institution).

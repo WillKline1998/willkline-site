@@ -159,6 +159,10 @@ a:hover { text-decoration: underline; }
 }
 .rail-label { margin: 0 0 0.6rem; font-family: var(--font-label); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
 .rail-label a { color: inherit; text-decoration: none; }
+/* Phone tap room: these small-type links were ~16–19px tall. Padding grows the target, the negative margin keeps
+   the layout where it was. */
+.rail-label a,
+.notice-link { display: inline-block; padding-block: 0.55rem; margin-block: -0.55rem; }
 .rail-label a:hover { color: var(--accent); }
 .rail strong { display: block; font-weight: 600; line-height: 1.3; }
 .rail-sub { display: block; font-size: 0.85em; color: var(--muted); line-height: 1.4; margin-top: 0.15rem; }
@@ -199,7 +203,8 @@ a:hover { text-decoration: underline; }
 .notice-show { border-left: 4px solid var(--accent); }
 
 .prose { max-width: 640px; font-size: 1.05em; line-height: 1.75; }
-.prose p { margin: 0 0 1.1em; }
+.prose p,
+.prose .md-p { margin: 0 0 1.1em; }
 
 /* Attachments on bulletin posts */
 .notice-media { display: grid; gap: 0.9rem; margin: 0.8rem 0 0.6rem; }
@@ -621,9 +626,12 @@ html[data-theme="pop-art"] .site-main:has(.songbook) { --title-fit: 6.3; }
 html[data-theme="pop-art"] .site-main:has(.dd-feed) { --title-fit: 5.8; }
 html[data-theme="pop-art"] .site-main:has(.cleanup) { --title-fit: 7.8; }
 html[data-theme="pop-art"] .site-main:has(.wall-page) { --title-fit: 9.8; }
+/* 404: "WRONG NOTE." shares its line with the black 404 tag, so it needs more room than its letters alone. */
+html[data-theme="pop-art"] .site-main:has(.not-found) { --title-fit: 8.6; }
 html[data-theme="pop-art"] .page .page-title:not(.album-detail .page-title) { font-size: max(1.7rem, min(clamp(2.6rem, 11vw, 5rem), calc(var(--title-room) / var(--title-fit)))); }
 /* Long Lab names (the page sets --title-fit on the h1) may go below the 1.7rem floor on small phones to stay one line. */
-html[data-theme="pop-art"] .page.lab-detail .page-title[style] { font-size: max(1.2rem, min(clamp(2.6rem, 11vw, 5rem), calc(var(--title-room) / var(--title-fit)))); }
+html[data-theme="pop-art"] .page.lab-detail .page-title[style],
+html[data-theme="pop-art"] .page .page-title.fit[style] { font-size: max(1.2rem, min(clamp(2.6rem, 11vw, 5rem), calc(var(--title-room) / var(--title-fit)))); }
 html[data-theme="pop-art"] .home-title { font-size: max(1.7rem, min(clamp(2.4rem, 9vw, 4.4rem), calc(var(--title-room) / var(--title-fit)))); }
 /* A Warhol "shadow" block under every page title: a pink bar offset behind the type. */
 html[data-theme="pop-art"] :is(.page-title, .home-title) {
@@ -801,6 +809,14 @@ html[data-theme="pop-art"] .lab-meta .lab-statuses { margin: 0; }
 html[data-theme="pop-art"] .site-main:has(.lab-detail) { --lab-meta-h: 2.25rem; --band: calc(6.5rem + var(--lab-meta-h)); }
 @media (min-width: 768px) {
   html[data-theme="pop-art"] .site-main:has(.lab-detail) { --band: calc(8.25rem + var(--lab-meta-h)); }
+}
+/* Same for every other page that opens with a "← Back" link above its title (a member's page, a recipe, a
+   Writing post, the recipe/clean-up forms): the band grows by that line AND by the byline/date line right under
+   the title, so neither the title nor the byline sits on the black rule (the Writing date used to be struck
+   through by it on phones). */
+html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --back-h: 3.1rem; --band: calc(6.5rem + var(--back-h)); }
+@media (min-width: 768px) {
+  html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --band: calc(8.25rem + var(--back-h)); }
 }
 @media (min-width: 1080px) {
   html[data-theme="pop-art"] .site-main:has(.home) {
@@ -1157,6 +1173,11 @@ html[data-theme="pop-art"] .site-main .lede { background: #fff; display: table; 
 .cleanup-map { height: min(68vh, 560px); min-height: 340px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--rule); background: #0f172a; }
 .cleanup-mapbar { position: absolute; left: 0.6rem; bottom: 1.6rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .cleanup-mapbar .btn { background: #fffc; backdrop-filter: blur(6px); }
+/* Phones: the map's attribution box spans the whole bottom edge (two lines), so buttons floating there sat on top
+   of its links. Put them in a row under the map instead. */
+@media (max-width: 767px) {
+  .cleanup-mapbar { position: static; margin-top: 0.6rem; }
+}
 .cleanup-nomap { padding: 1rem; border: 1px dashed var(--rule); border-radius: var(--radius); }
 .cleanup-popup { display: grid; gap: 0.15rem; font-size: 0.9rem; color: #1c1917; }
 .cleanup-popup span { color: #625a52; }
@@ -1185,6 +1206,8 @@ html[data-theme="pop-art"] .site-main .lede { background: #fff; display: table; 
 .drawer-spacer { flex: 1; }
 .cleanup-mine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.65rem 0.9rem; }
 .cleanup-mine > div { display: grid; gap: 0.1rem; min-width: 0; }
+
+/* ==================================================================
    Recipes: the wall, a recipe page, and the add/remove-a-line form.
    Mobile-first; widen at 640 / 900.
    ================================================================== */
@@ -1271,6 +1294,8 @@ html[data-theme="pop-art"] .site-main .lede { background: #fff; display: table; 
 .song-controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin: 1rem 0; }
 .song-crumbs { font-family: var(--font-label); font-size: 0.85rem; margin: 0.5rem 0 1rem; }
 .song-crumbs a[aria-current=page] { color: var(--ink); font-weight: 700; text-decoration: none; }
+/* Folder breadcrumbs are small type: pad the links so they're tappable on a phone without moving anything. */
+.song-crumbs a { display: inline-block; padding-block: 0.55rem; margin-block: -0.55rem; }
 .song-folders { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 .song-folders a { display: grid; gap: 0.15rem; padding: 0.85rem 1rem; min-height: 44px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; border-left: 4px solid var(--accent); }
 .song-folders a:hover { border-color: var(--accent); }
@@ -1421,6 +1446,14 @@ html[data-theme="pop-art"] .site-main .lede { background: #fff; display: table; 
   animation: wk-tilt 16s ease-in-out infinite alternate-reverse;
 }
 [data-theme="demo"] .photo-grid::before { opacity: 0.55; }
+/* The spinning/tilting backdrops above (and .lab-card::before) poke past the screen edge while they rotate,
+   which let the whole page slide sideways (+30–80px on phones on /wall, /bio, /lab, /cleanup, /media; /cleanup
+   pages at tablet width too). Clip them at the content column. `clip` (not `hidden`) makes no scroll container,
+   so sticky children and the fixed photo viewer behave exactly as before. Desktop has room and is left alone (the
+   tech-chip pop-ups may reach past the column there). */
+@media (max-width: 1023px) {
+  [data-theme="demo"] .site-main { overflow-x: clip; }
+}
 @media (prefers-reduced-motion: reduce) {
   [data-theme="demo"] .cleanup::before, [data-theme="demo"] .cleanup::after, [data-theme="demo"] .wall-page::before,
   [data-theme="demo"] .media-page::before, [data-theme="demo"] .media-page::after { animation: none; }

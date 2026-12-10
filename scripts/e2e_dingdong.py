@@ -89,12 +89,14 @@ try:
             ev = pg.evaluate("window.__dingdong.events")
             want = [(n["beat"], n.get("pitch", "C5")) for n in p["notes"]]
             got = [(e["beat"], e["pitch"]) for e in ev if e["day"] == r["day"]]
+            # Chord notes share a beat and may fire in any order within it: compare beats in order, pitches as a set per beat.
+            same = [b for b, _ in got] == [b for b, _ in want] and sorted(got) == sorted(want)
             spb = 60 / p["tempo"]
             t0 = ev[0]["time"] if ev else 0
             timing = all(abs((e["time"] - t0) - (e["beat"] - ev[0]["beat"]) * spb) < 0.02 for e in ev)
             peak = pg.evaluate("window.__peak || 0")
-            check(diary_ok and badge_ok and got == want and timing and peak > 0.01,
-                  f"day {r['day']}: diary={diary_ok} badge={badge_ok} notes {len(got)}/{len(want)} match={got == want} timing={timing} peak={peak:.3f}")
+            check(diary_ok and badge_ok and same and timing and peak > 0.01,
+                  f"day {r['day']}: diary={diary_ok} badge={badge_ok} notes {len(got)}/{len(want)} match={same} timing={timing} peak={peak:.3f}")
         out = ROOT / "docs" / "mockups"
         out.mkdir(parents=True, exist_ok=True)
         sql(f"""DELETE FROM "DingDongDay" WHERE day = {BROKEN};""")

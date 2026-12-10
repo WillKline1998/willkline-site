@@ -177,10 +177,16 @@ try:
         sql("""DELETE FROM "WallPost" WHERE title LIKE 'E2E Sort%';""")
 
         # --- reporting + moderation ---
-        for _ in range(3):  # one person reporting repeatedly counts once
-            bo.goto(f"{BASE}/wall")
-            bo.locator(".wall-card", has_text="E2E Edgar").locator("button:text('Report')").click()
-            bo.wait_for_load_state("networkidle")
+        # Report asks first: cancelling does nothing; confirming reports once and the button becomes "Reported".
+        bo.goto(f"{BASE}/wall")
+        bo.once("dialog", lambda d: d.dismiss())
+        bo.locator(".wall-card", has_text="E2E Edgar").locator("button:text('Report')").click()
+        bo.wait_for_timeout(800)
+        check(sql_value("""SELECT reports FROM "WallPost" WHERE title LIKE 'E2E Edgar%';""") == "0", "cancelling the report dialog reports nothing")
+        bo.once("dialog", lambda d: d.accept())
+        bo.locator(".wall-card", has_text="E2E Edgar").locator("button:text('Report')").click()
+        bo.wait_for_selector(".wall-card:has-text('E2E Edgar') :text('Reported')")
+        check(bo.locator(".wall-card", has_text="E2E Edgar").locator("button:text('Report')").count() == 0, "a reported post shows 'Reported' instead of the button")
         anon.goto(f"{BASE}/wall")
         check(anon.get_by_text("E2E Edgar Meyer Bach").count() == 1, "one person can't hide a post by reporting repeatedly")
         admin.goto(f"{BASE}/admin/wall")
@@ -202,6 +208,11 @@ try:
 
         # --- owner delete ---
         a.goto(f"{BASE}/wall")
+        a.once("dialog", lambda d: d.dismiss())
+        a.locator(".wall-card", has_text="E2E Edgar").locator("button:text('Delete')").click()
+        a.wait_for_timeout(800)
+        check(a.locator(".wall-card", has_text="E2E Edgar").count() == 1, "cancelling the delete dialog keeps the post")
+        a.once("dialog", lambda d: d.accept())
         a.locator(".wall-card", has_text="E2E Edgar").locator("button:text('Delete')").click()
         a.wait_for_load_state("networkidle"); anon.goto(f"{BASE}/wall")
         check(anon.get_by_text("E2E Edgar Meyer Bach").count() == 0, "author can delete own post")

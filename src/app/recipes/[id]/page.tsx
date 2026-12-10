@@ -5,6 +5,8 @@ import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { longDate } from "@/lib/dates";
 import { openGraph } from "@/lib/seo";
+import { titleFit } from "@/lib/title-fit";
+import { ConfirmButton } from "@/components/ConfirmButton";
 import { JumpToRecipe } from "@/components/JumpToRecipe";
 import { deleteRecipe, reportRecipe, setRecipeHidden } from "../actions";
 
@@ -35,7 +37,9 @@ export default async function RecipePage(props: PageProps<"/recipes/[id]">) {
       <p className="small"><Link href="/recipes">← Recipes</Link></p>
       {recipe.hidden && <p className="admin-note" role="status">This recipe is hidden from everyone but you{isAdmin ? " and the admin" : ""} while it is reviewed.</p>}
       {sp.reported === "1" && <p className="admin-note" role="status">Thanks, that has been reported.</p>}
-      <h1 className="page-title">{recipe.name}</h1>
+      <h1 className="page-title fit" style={titleFit(recipe.name)}>
+        {recipe.name}
+      </h1>
       <p className="small muted">
         {by} · {longDate(recipe.createdAt)}
       </p>
@@ -79,13 +83,20 @@ export default async function RecipePage(props: PageProps<"/recipes/[id]">) {
         {(isOwner || isAdmin) && (
           <form action={deleteRecipe}>
             <input type="hidden" name="id" value={recipe.id} />
-            <button className="btn btn-quiet">Delete</button>
+            <ConfirmButton className="btn btn-quiet" message="Delete this recipe for good? This can't be undone.">
+              Delete
+            </ConfirmButton>
           </form>
         )}
         {viewer && !isOwner && (
           <form action={reportRecipe}>
             <input type="hidden" name="id" value={recipe.id} />
-            <button className="btn btn-quiet">Report</button>
+            <ConfirmButton
+              className="btn btn-quiet"
+              message="Report this recipe to the site owner? Recipes reported by three people are hidden until reviewed."
+            >
+              Report
+            </ConfirmButton>
           </form>
         )}
         {isAdmin && (

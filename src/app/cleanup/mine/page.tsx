@@ -3,7 +3,9 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { myCleanups } from "@/lib/cleanup";
 import { formatMiles } from "@/lib/geo";
+import { ConfirmButton } from "@/components/ConfirmButton";
 import { deleteCleanup } from "../actions";
+import { titleFit } from "@/lib/title-fit";
 
 export const metadata: Metadata = { title: "Your clean-ups", robots: { index: false } };
 
@@ -14,7 +16,9 @@ export default async function MyCleanupsPage(props: PageProps<"/cleanup/mine">) 
   return (
     <section className="page page-wide cleanup">
       <p className="small"><Link href="/cleanup">← Cleanup Map</Link></p>
-      <h1 className="page-title">Your clean-ups</h1>
+      <h1 className="page-title fit" style={titleFit("Your clean-ups")}>
+        Your clean-ups
+      </h1>
       {sp.deleted === "1" && <p className="admin-note" role="status">Deleted. Its miles are out of the totals too.</p>}
       {mine.length === 0 ? (
         <p className="muted">You haven&apos;t added one yet. <Link href="/cleanup/new">Add your first</Link>.</p>
@@ -33,7 +37,9 @@ export default async function MyCleanupsPage(props: PageProps<"/cleanup/mine">) 
               </div>
               <form action={deleteCleanup}>
                 <input type="hidden" name="id" value={c.id} />
-                <button className="btn btn-quiet">Delete</button>
+                <ConfirmButton className="btn btn-quiet" message="Delete this clean-up for good? Its miles come out of the totals.">
+                  Delete
+                </ConfirmButton>
               </form>
             </li>
           ))}

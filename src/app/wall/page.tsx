@@ -6,8 +6,10 @@ import { currentUser } from "@/lib/auth";
 import { WallCard } from "@/components/WallCard";
 import { WALL_KINDS, signupsOpen } from "@/lib/wall";
 import { PostForm } from "./PostForm";
+import { openGraph } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Inspiration Wall" };
+const DESCRIPTION = "Art and music that moves people. Share what inspires you, and save other people's finds.";
+export const metadata: Metadata = { title: "Inspiration Wall", description: DESCRIPTION, openGraph: openGraph({ title: "Inspiration Wall", description: DESCRIPTION }) };
 export const dynamic = "force-dynamic";
 
 const PAGE = 24;
@@ -46,12 +48,14 @@ export default async function WallPage(props: PageProps<"/wall">) {
   const cursor = typeof sp.cursor === "string" && !isNaN(Date.parse(sp.cursor)) ? new Date(sp.cursor) : undefined;
   const viewer = await currentUser();
 
-  const [{ posts, more }, savedIds, open] = await Promise.all([
+  const [{ posts, more }, savedIds, reportedIds, open] = await Promise.all([
     loadPosts(kind, sort, cursor),
     viewer ? db.save.findMany({ where: { userId: viewer.id }, select: { wallPostId: true } }) : [],
+    viewer ? db.wallReport.findMany({ where: { userId: viewer.id }, select: { wallPostId: true } }) : [],
     signupsOpen(),
   ]);
   const saved = new Set(savedIds.map((s) => s.wallPostId));
+  const reported = new Set(reportedIds.map((r) => r.wallPostId));
   const href = (o: { kind?: string; sort?: Sort; cursor?: string }) => {
     const q = new URLSearchParams();
     if (o.kind) q.set("kind", o.kind);
@@ -113,7 +117,7 @@ export default async function WallPage(props: PageProps<"/wall">) {
         <p className="muted">Nothing here yet{kind ? " in this category" : ""}. {viewer ? "Be the first!" : ""}</p>
       ) : (
         <div className="wall-grid">
-          {posts.map((p) => <WallCard key={p.id} p={p} viewer={viewer} saved={saved.has(p.id)} />)}
+          {posts.map((p) => <WallCard key={p.id} p={p} viewer={viewer} saved={saved.has(p.id)} reported={reported.has(p.id)} />)}
         </div>
       )}
       {sort === "random" && posts.length > 1 && (

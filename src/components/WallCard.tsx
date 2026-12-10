@@ -4,6 +4,7 @@ import { MediaBlock } from "@/components/MediaBlock";
 import { toEmbed } from "@/lib/embeds";
 import { IMAGE_URL, WALL_KINDS, type WallKind } from "@/lib/wall";
 import { deleteWallPost, reportWallPost, toggleSave } from "@/app/wall/actions";
+import { ConfirmButton } from "@/components/ConfirmButton";
 
 export type WallPostView = WallPost & { author: Pick<User, "handle" | "name">; _count: { saves: number } };
 
@@ -38,7 +39,17 @@ function Preview({ url, title, imageUrl }: { url: string; title: string; imageUr
 }
 
 // One find on the Wall. `viewer` decides which buttons show.
-export function WallCard({ p, viewer, saved }: { p: WallPostView; viewer: { id: string; role: string } | null; saved: boolean }) {
+export function WallCard({
+  p,
+  viewer,
+  saved,
+  reported = false,
+}: {
+  p: WallPostView;
+  viewer: { id: string; role: string } | null;
+  saved: boolean;
+  reported?: boolean;
+}) {
   const mine = viewer?.id === p.authorId;
   return (
     <article className="wall-card">
@@ -53,7 +64,7 @@ export function WallCard({ p, viewer, saved }: { p: WallPostView; viewer: { id: 
         <p className="wall-meta">
           {p.author.handle ? <Link href={`/wall/u/${p.author.handle}`}>@{p.author.handle}</Link> : p.author.name}
           {" · "}
-          {p.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+          {p.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" })}
           {p.hidden && <strong className="form-error"> · hidden</strong>}
         </p>
         <div className="wall-actions">
@@ -71,13 +82,22 @@ export function WallCard({ p, viewer, saved }: { p: WallPostView; viewer: { id: 
           {(mine || viewer?.role === "ADMIN") && (
             <form action={deleteWallPost}>
               <input type="hidden" name="id" value={p.id} />
-              <button className="btn btn-danger">Delete</button>
+              <ConfirmButton className="btn btn-danger" message="Delete this post for good? This can't be undone.">
+                Delete
+              </ConfirmButton>
             </form>
           )}
-          {viewer && !mine && (
+          {viewer && !mine && reported && <span className="small muted">Reported</span>}
+          {viewer && !mine && !reported && (
             <form action={reportWallPost}>
               <input type="hidden" name="id" value={p.id} />
-              <button className="link-button small muted" title="Report this post">Report</button>
+              <ConfirmButton
+                className="link-button small muted"
+                title="Report this post"
+                message="Report this post to the site owner? Posts reported by three people are hidden until reviewed."
+              >
+                Report
+              </ConfirmButton>
             </form>
           )}
         </div>

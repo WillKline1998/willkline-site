@@ -17,6 +17,9 @@ const components: Components = {
       const text = only.children[0]?.type === "text" ? only.children[0].value : "";
       if (text === href && toEmbed(href).kind !== "link") return <MediaBlock m={{ kind: "EMBED", url: href, caption: "" }} />;
     }
+    // Images render as <figure>, which can't live inside a <p>: the browser would split the paragraph,
+    // and React reports a hydration mismatch (error #418). Paragraphs holding an image become a <div>.
+    if (node?.children.some((c) => c.type === "element" && c.tagName === "img")) return <div className="md-p">{children}</div>;
     return <p>{children}</p>;
   },
   img({ src, alt }) {

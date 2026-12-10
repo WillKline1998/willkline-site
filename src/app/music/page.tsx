@@ -4,8 +4,10 @@ import Link from "next/link";
 import { DemoBounce } from "@/components/DemoBounce";
 import { db } from "@/lib/db";
 import { KIND_LABEL, KIND_PLURAL, PLACEHOLDER_COVER } from "@/lib/music";
+import { openGraph } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Music" };
+const DESCRIPTION = "Everything I've released: written, performed, recorded, mixed, and mastered at home.";
+export const metadata: Metadata = { title: "Music", description: DESCRIPTION, openGraph: openGraph({ title: "Music", description: DESCRIPTION }) };
 export const dynamic = "force-dynamic";
 
 export default async function MusicPage(props: PageProps<"/music">) {

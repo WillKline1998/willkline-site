@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
       { source: "/lab/crank", destination: "/lab/black-box-suite", permanent: true },
     ];
   },
+  // Pages point browsers at the generated /icon, but some link-preview crawlers and old browsers ask for
+  // /favicon.ico directly, which 404'd. Serve the same icon there.
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/icon" }];
+  },
 };
 
 export default nextConfig;

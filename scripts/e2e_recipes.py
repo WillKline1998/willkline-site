@@ -263,6 +263,7 @@ try:
 
         # Delete.
         page.goto(f"{BASE}/recipes/{rid}")
+        page.once("dialog", lambda d: d.accept())  # Delete asks first
         page.get_by_role("button", name="Delete").click()
         page.wait_for_url("**/recipes?deleted=1", timeout=15000)
         check(sql_value(f"""SELECT count(*) FROM "Recipe" WHERE id='{rid}'""") == "0", "delete removes it")

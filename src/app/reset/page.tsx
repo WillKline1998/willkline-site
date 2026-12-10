@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { titleFit } from "@/lib/title-fit";
 import { validReset } from "./actions";
 import { ResetForm } from "./ResetForm";
 
@@ -12,7 +13,9 @@ export default async function ResetPage(props: PageProps<"/reset">) {
   const ok = await validReset(token);
   return (
     <section className="page">
-      <h1 className="page-title">Choose a new password</h1>
+      <h1 className="page-title fit" style={titleFit("Choose a new password", 16.5)}>
+        Choose a new password
+      </h1>
       {ok ? (
         <ResetForm token={token} />
       ) : (

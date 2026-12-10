@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { LabStatus, techList } from "@/components/LabStatus";
+import { openGraph } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Lab" };
+const DESCRIPTION = "Experiments, tools, and works in progress, mostly where music meets code.";
+export const metadata: Metadata = { title: "Lab", description: DESCRIPTION, openGraph: openGraph({ title: "Lab", description: DESCRIPTION }) };
 export const dynamic = "force-dynamic";
 
 export default async function LabPage() {
