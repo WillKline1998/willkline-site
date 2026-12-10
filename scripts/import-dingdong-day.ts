@@ -11,6 +11,7 @@ import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { db } from "../src/lib/db";
 import { VOCAB_SET } from "../src/lib/dingdong-vocab";
+import { withDbRetry } from "../src/lib/with-db-retry";
 
 type GiftBlock = {
   results?: { id?: unknown; status?: unknown; importance?: unknown }[];
@@ -81,7 +82,9 @@ async function main() {
       giftNote: clean(d.gifts?.note, 200),
       createdAt: created,
     };
-    await db.dingDongDay.upsert({ where: { day: d.day }, create: { day: d.day, ...data }, update: data });
+    // First query of the day against Neon: give a suspended branch a few seconds to wake up
+    // instead of letting one cold-start failure drop the whole day's import.
+    await withDbRetry(() => db.dingDongDay.upsert({ where: { day: d.day }, create: { day: d.day, ...data }, update: data }));
     let extra = "";
     try {
       extra = await applyGifts(d.day, d.gifts, created);
