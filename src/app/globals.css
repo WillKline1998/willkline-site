@@ -857,7 +857,7 @@ html[data-theme="pop-art"] .site-main:has(.cleanup) { --sec: var(--blue); --sec2
 html[data-theme="pop-art"] .site-main:has(.dd-feed, .dd-studio) { --sec: var(--pink); --sec2: var(--blue); }
 html[data-theme="pop-art"] .site-main:has(.cv, .post-list, .markdown) { --sec: var(--blue); --sec2: var(--lime); }
 /* On the blue fields the title needs to stay black-on-pink (it does via its own bar); the lede sits on colour, so white-backed. */
-html[data-theme="pop-art"] .cv-contact { background: #fff; border: 2px solid var(--black); padding: 0.2rem 0.75rem; width: fit-content; max-width: 100%; box-sizing: border-box; box-shadow: var(--shadow-sm); margin-top: -0.21rem; }
+html[data-theme="pop-art"] .cv-contact { background: #fff; border: 2px solid var(--black); padding: 0.2rem 0.75rem; width: fit-content; max-width: 100%; box-sizing: border-box; box-shadow: var(--shadow-sm); margin-top: 0.4rem; }
 html[data-theme="pop-art"] .cv-contact a { color: var(--black); }
 /* Fully separate from the black rule (it was starting exactly at the rule) rather than straddling it —
    this is page content (search/filter controls), not a declarative label like the ledes above. */
