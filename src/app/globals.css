@@ -828,11 +828,12 @@ html[data-theme="pop-art"] .site-main:has(.lab-detail) { --lab-meta-h: 2.25rem; 
 }
 /* Same for every other page that opens with a "← Back" link above its title (a member's page, a recipe, a
    Writing post, the recipe/clean-up forms): the band grows by that line so the title stays inside it. The
-   byline/date right under the title becomes a white tag like the ledes, so where it meets the black rule it sits
-   on top of it instead of being struck through (the Writing date was, on phones). */
+   byline/date right under the title becomes a white tag like the ledes, fully separated from the black rule
+   (at least 10px clear of it) rather than sitting on or near it — margin tuned empirically since the exact
+   gap-to-rule varies with how tall the (variable-length) title above it renders. */
 html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --back-h: 1.6rem; --band: calc(6.5rem + var(--back-h)); }
 html[data-theme="pop-art"] .page > p.small:first-child + .page-title + :is(.post-date, .small.muted) {
-  display: table; position: relative; margin-top: 1rem; padding: 0.2rem 0.5rem; background: #fff; border: 2px solid var(--black); color: var(--black);
+  display: table; position: relative; margin-top: 2.5rem; padding: 0.2rem 0.5rem; background: #fff; border: 2px solid var(--black); color: var(--black);
 }
 @media (min-width: 768px) {
   html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --band: calc(8.25rem + var(--back-h)); }
@@ -856,9 +857,16 @@ html[data-theme="pop-art"] .site-main:has(.cleanup) { --sec: var(--blue); --sec2
 html[data-theme="pop-art"] .site-main:has(.dd-feed, .dd-studio) { --sec: var(--pink); --sec2: var(--blue); }
 html[data-theme="pop-art"] .site-main:has(.cv, .post-list, .markdown) { --sec: var(--blue); --sec2: var(--lime); }
 /* On the blue fields the title needs to stay black-on-pink (it does via its own bar); the lede sits on colour, so white-backed. */
-html[data-theme="pop-art"] .cv-contact { background: #fff; border: 2px solid var(--black); padding: 0.2rem 0.75rem; width: fit-content; max-width: 100%; box-sizing: border-box; box-shadow: var(--shadow-sm); }
+html[data-theme="pop-art"] .cv-contact { background: #fff; border: 2px solid var(--black); padding: 0.2rem 0.75rem; width: fit-content; max-width: 100%; box-sizing: border-box; box-shadow: var(--shadow-sm); margin-top: -0.57rem; }
 html[data-theme="pop-art"] .cv-contact a { color: var(--black); }
-html[data-theme="pop-art"] .site-main .lede { background: #fff; display: table; margin-top: 1rem; padding: 0.2rem 0.5rem; border: 2px solid var(--black); }
+/* Fully separate from the black rule (it was starting exactly at the rule) rather than straddling it —
+   this is page content (search/filter controls), not a declarative label like the ledes above. */
+html[data-theme="pop-art"] .writing-controls { margin-top: 1.75rem; }
+/* Straddle the black rule the same amount the home page's lede does by itself (home needs no help —
+   restored right below) — these all land exactly at the rule with no reduction, so a flat margin cut works
+   for all of them uniformly. */
+html[data-theme="pop-art"] .site-main .lede { background: #fff; display: table; margin-top: 0.43rem; padding: 0.2rem 0.5rem; border: 2px solid var(--black); }
+html[data-theme="pop-art"] .home-header .lede { margin-top: 1rem; }
 @media (max-width: 767px) { html[data-theme="pop-art"] .bio-prose { padding-top: 1.5rem; } }
 /* Bio on wide screens: only the photo is frozen, so the pink band is the ordinary scrolling .site-main band
    and the heading rides away with it and the text. The photo's frozen spot sits just below the band (not on
