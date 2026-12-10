@@ -2,6 +2,12 @@
 
 Newest first. Every work session ends with an entry: what changed, what's verified, what's next.
 
+## 2026-12-09 (late) — Copy-edit pass over Will's own writing (CV excluded)
+- Done (code, 76ae922): footer "last updated" is stamped at build time (was hard-coded "October 2026"); home rail labels an unreleased album "Coming soon" instead of "Latest release"; Wall lede; Cleanup "How it works" says end-trimming is the default (it's optional); Jitter chip says the visualizer didn't ship; lab add-scripts (karlheinz, DingDong, Black Box Suite) carry the same text fixes as prod.
+- Done (prod data, one-off script, deleted): bio (bow sentence, Lab tense), bio/home photo alt text, 8 album liner notes (grammar/clarity only), 4 Lab bodies (karlheinz visualizer clarity, CRANK module list consistency, Lighthouse claim made accurate, willkline.net entry gains a "More corners" bullet), one media title (Chautauqua Institution).
+- Verified: lint + build; local next start; live curl of every edited page after deploy.
+- Open for Will: production `wall_signups` = "on" (not "open"), so /signup says closed while the bulletin says "Accounts are open"; BECOMING notice is labelled "New release".
+
 ## 2026-12-09 — Member accounts: public-launch pass
 - Done: persisted abuse brakes (`RateLimit` table, migration `20261210005920_rate_limit`) for login (per email + per connection), sign-up (per connection; site-wide cap 20 → 60/h) and forgot-password; reset lifts a lockout. Reserved handles/names (no posing as Will). New /account page (name, password, delete account incl. uploads). Sign-up copy now describes the whole membership (Wall, recipes, Cleanup Map); welcome note links your page, recipe, clean-up and Account; nav corner shows "Log in · Join" when sign-ups are open and "@handle · Account · Log out" when signed in; login page only offers sign-up while open. Phone menu bug fixed: Log in/Log out were under the THEME button (iPhone 13) or unreachable below the fold (iPhone SE); the menu now scrolls and puts the account links first.
 - Verified: lint/tsc/build; new `scripts/e2e_accounts.py` ALL PASS (phone menu reachability on iPhone 13/SE, no sideways scroll on auth pages, reserved names, per-connection sign-up limit, DB lockout + reset lifting it, /account name/password/delete incl. file removal); e2e_wall + e2e_admin ALL PASS; responsive audit 0 issues (now incl. /account); screenshots in pop art + Original Design inspected.
