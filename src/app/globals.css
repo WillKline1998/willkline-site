@@ -614,6 +614,12 @@ html[data-theme="pop-art"] :is(h1, .page-title, .home-title) {
 }
 html[data-theme="pop-art"] .page-title.as-written { text-transform: none; }
 html[data-theme="pop-art"] .page-title { font-size: clamp(2.6rem, 11vw, 5rem); }
+/* A long single word in an album title (e.g. "REVELATION") has no space to wrap at, so without this
+   the generic pop-art rule above wins the cascade (equal specificity, later in the file) and the
+   album-detail shrink-to-fit rule at line ~518 never gets a chance — the title then overflows past
+   the colour band and visibly splits mid-word. Same --fit formula, just given enough specificity
+   to actually win in pop-art. */
+html[data-theme="pop-art"] .album-detail .page-title { font-size: min(clamp(2.6rem, 11vw, 5rem), calc(100cqi / (var(--fit, 1) * 0.8 + 0.3))); }
 /* Pop-art titles must stay on ONE line inside the fixed-height colour band and clear of the poster circle
    (wrapped titles ran across the band's black rule — Songbook/Cleanup Map/Inspiration Wall at 768–1100px, Wall and
    Cleanup on phones — and Home/Recipes/Bio ran into the circle at 768px). The size follows the room left of the
