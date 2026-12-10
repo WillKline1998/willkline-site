@@ -832,6 +832,14 @@ html[data-theme="pop-art"] .page > p.small:first-child + .page-title + :is(.post
 @media (min-width: 768px) {
   html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --band: calc(8.25rem + var(--back-h)); }
 }
+/* Album pages also open with a "← All music" link above the title, same shape as the back-link pages
+   above — but .page-title isn't p.small's direct next sibling here (it's inside .album-detail), so none
+   of the existing rules matched it, and a long or shrunk title (REVELATION, IN PERFORMANCE) could run
+   past the band's fixed height and crowd the black rule, however much margin the row below it gets. */
+html[data-theme="pop-art"] .site-main:has(.album-detail) { --album-h: 2.4rem; --band: calc(6.5rem + var(--album-h)); }
+@media (min-width: 768px) {
+  html[data-theme="pop-art"] .site-main:has(.album-detail) { --band: calc(8.25rem + var(--album-h)); }
+}
 @media (min-width: 1080px) {
   html[data-theme="pop-art"] .site-main:has(.home) {
     background:
