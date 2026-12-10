@@ -518,7 +518,7 @@ input[type=file]:focus-visible::file-selector-button { outline: 2px solid var(--
    problem — it's whatever comes right after it with no guaranteed gap from the black rule below
    the band. Target the title's own next sibling directly (not a specific class) so this holds
    regardless of what that element turns out to be. */
-html[data-theme="pop-art"] .album-detail .page-title + * { margin-top: 1rem; }
+html[data-theme="pop-art"] .album-detail .page-title + * { margin-top: 2rem; }
 .album-detail { display: grid; gap: 2rem; margin-top: 1rem; }
 @media (min-width: 900px) { .album-detail { grid-template-columns: 300px 1fr; } }
 .album-detail > div { container-type: inline-size; min-width: 0; }
