@@ -494,12 +494,15 @@ input[type=file]:focus-visible::file-selector-button { outline: 2px solid var(--
 .admin-note > p + p { margin-top: 0.4rem; }
 
 /* Music */
-.album-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1.25rem 1rem; }
-@media (min-width: 768px) { .album-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.5rem 1.25rem; } }
+.album-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.25rem 1rem; }
+@media (min-width: 768px) { .album-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.5rem 1.25rem; } }
 .album-card { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
 .album-card:hover .album-title { color: var(--accent); text-decoration: underline; }
 .album-cover { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--rule); border-radius: var(--radius); }
-.album-title { margin-top: 0.45rem; font-family: var(--font-display); line-height: 1.25; }
+/* Wrap whole words onto the next line; only split a single word if, even alone, it
+   can't fit the column (the inherited `.page { overflow-wrap: anywhere }` was letting
+   titles like "Revelation" split mid-word — e.g. "Revelat-eon" — well before that point). */
+.album-title { margin-top: 0.45rem; font-family: var(--font-display); line-height: 1.25; overflow-wrap: break-word; word-break: normal; }
 .album-cover-wrap { position: relative; display: block; }
 .album-cover-wrap .album-cover { display: block; }
 .album-soon {
