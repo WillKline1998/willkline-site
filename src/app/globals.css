@@ -513,7 +513,12 @@ input[type=file]:focus-visible::file-selector-button { outline: 2px solid var(--
 .album-kind .album-soon { margin-left: 0.6rem; vertical-align: 0.1em; }
 /* A small gap above, so a 2-line title (longer names like "IN PERFORMANCE" or "REVELATION")
    never leaves this row sitting flush against the title/band above it. */
-.album-kind { font-family: var(--font-label); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.6rem; }
+.album-kind { font-family: var(--font-label); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+/* Pop-art titles are sized to fit one line inside the band, so the title itself is never the
+   problem — it's whatever comes right after it with no guaranteed gap from the black rule below
+   the band. Target the title's own next sibling directly (not a specific class) so this holds
+   regardless of what that element turns out to be. */
+html[data-theme="pop-art"] .album-detail .page-title + * { margin-top: 1rem; }
 .album-detail { display: grid; gap: 2rem; margin-top: 1rem; }
 @media (min-width: 900px) { .album-detail { grid-template-columns: 300px 1fr; } }
 .album-detail > div { container-type: inline-size; min-width: 0; }
@@ -831,14 +836,6 @@ html[data-theme="pop-art"] .page > p.small:first-child + .page-title + :is(.post
 }
 @media (min-width: 768px) {
   html[data-theme="pop-art"] .site-main:has(.page > p.small:first-child + .page-title) { --band: calc(8.25rem + var(--back-h)); }
-}
-/* Album pages also open with a "← All music" link above the title, same shape as the back-link pages
-   above — but .page-title isn't p.small's direct next sibling here (it's inside .album-detail), so none
-   of the existing rules matched it, and a long or shrunk title (REVELATION, IN PERFORMANCE) could run
-   past the band's fixed height and crowd the black rule, however much margin the row below it gets. */
-html[data-theme="pop-art"] .site-main:has(.album-detail) { --album-h: 2.4rem; --band: calc(6.5rem + var(--album-h)); }
-@media (min-width: 768px) {
-  html[data-theme="pop-art"] .site-main:has(.album-detail) { --band: calc(8.25rem + var(--album-h)); }
 }
 @media (min-width: 1080px) {
   html[data-theme="pop-art"] .site-main:has(.home) {
