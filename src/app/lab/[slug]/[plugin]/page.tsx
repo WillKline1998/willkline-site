@@ -28,6 +28,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 }
 
+// Names of 7+ letters get --title-fit (HAYWIRE at 7 wide letters met the pop-art circle at 768px).
 // The content column is at most 760px wide minus padding; pictures fill it.
 const SIZES = "(min-width: 768px) 700px, calc(100vw - 2.5rem)";
 
@@ -48,7 +49,7 @@ export default async function SuitePluginPage(props: Props) {
       </div>
       <h1
         className="page-title"
-        style={p.name.length > 7 ? ({ "--title-fit": (0.64 * p.name.length + 0.9).toFixed(1) } as React.CSSProperties) : undefined}
+        style={p.name.length > 6 ? ({ "--title-fit": (0.64 * p.name.length + 0.9).toFixed(1) } as React.CSSProperties) : undefined}
       >
         {p.name}
       </h1>
