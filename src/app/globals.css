@@ -205,6 +205,9 @@ a:hover { text-decoration: underline; }
 .prose { max-width: 640px; font-size: 1.05em; line-height: 1.75; }
 .prose p,
 .prose .md-p { margin: 0 0 1.1em; }
+/* THE BLACK BOX SUITE: the closing AI sentence (an all-italic last paragraph) sits a step below the body text
+   (16.8px -> ~15.1px), still italic, same colour, so it stays readable without outweighing the page. */
+.bbs-suite .markdown:last-child > p:last-child:has(> em:only-child) { font-size: 0.9em; }
 
 /* Attachments on bulletin posts */
 .notice-media { display: grid; gap: 0.9rem; margin: 0.8rem 0 0.6rem; }

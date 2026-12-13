@@ -7,7 +7,7 @@
 // the bundle line, where it comes from, the ground rules and the AI sentence (verbatim from the itch.io kit).
 // History: the entry began as the standalone CRANK teaser (slug `crank`, scripts/add-crank-lab.ts); the first run moved
 // that row to this slug, and next.config.ts 308-redirects /lab/crank (now to CRANK's own page).
-// Name: always THE BLACK BOX SUITE in caps; tagline and mission are Will's words, verbatim (brand guide:
+// Name: always THE BLACK BOX SUITE in caps; tagline and mission are Will's words, verbatim (tagline since Dec 13: "Make music with the part you can't plan."; brand guide:
 // ~/Projects/black-box-suite-brand/docs/BRAND-GUIDE.md). The hero is the horizontal on-dark lockup in public/lab/
 // (scripts/make-lab-images.py). No `url`: the suite has more than one product. Tech chips follow the Lab rule: what
 // it's made of, not what built it.
@@ -23,11 +23,11 @@ const entry = {
   title: "THE BLACK BOX SUITE",
   status: "BUILDING,LIVE",
   description: "Non-deterministic music software. Six audio plug-ins, each with one part you can't master: the black box.",
-  body: `## Rethink how you play with sound, not recreate how you play with sound.
+  body: `## Make music with the part you can't plan.
 
 THE BLACK BOX SUITE is non-deterministic music software. Every product includes an unmasterable element: the black box. The goal is to inspire play, action, reaction, and chance.
 
-Each plug-in does an honest job first, like a distortion pedal or a delay. The black box sits on top of that job and moves some of the knobs around where you set them, so the sound keeps shifting in ways you didn't plan. A small die above each knob decides whether the box may touch it, SPEED sets how fast it moves, and MIX blends the result with your dry sound. Back the black box off and nothing moves.
+Each plug-in does an honest job first, like a distortion pedal or a delay. The black box sits on top of that job and moves some of the knobs around where you set them, so the sound keeps shifting in ways you can't plan. A small die above each knob decides whether the box may touch it, SPEED sets how fast it moves, and MIX blends the result with your dry sound. Back the black box off and nothing moves.
 
 ## The six
 
