@@ -2,6 +2,11 @@
 
 Newest first. Every work session ends with an entry: what changed, what's verified, what's next.
 
+## 2026-12-13 — THE BLACK BOX SUITE: new tagline, "can't plan", smaller AI sentence
+- Done: tagline heading is now "Make music with the part you can't plan." (was "Rethink how you play with sound, not recreate how you play with sound."); "in ways you didn't plan" → "in ways you can't plan" (add-script + prod run). The closing AI sentence is 0.9em of the prose (16.8 → 15.1px), still italic, same colour (one rule in globals.css, suite page only).
+- Verified: lint, build; live Playwright at 1440 + 390 (sizes 15.12 vs 16.8px, 0 sideways scroll, In-progress chip unchanged), screenshots checked.
+- Next: nothing.
+
 ## 2026-12-13 — THE BLACK BOX SUITE: one page per plug-in, pictures, bundle line
 - Done: the suite's Lab page is short now (idea, six plug-in cards with thumbnails, "All six, $20 – get the suite on itch.io", where it comes from, ground rules, the AI sentence). Each plug-in has its own page, /lab/black-box-suite/{crank,reflector,haywire,retort,thresher,roygbiv}: name, hero still, What it does, 2–3 stills of different states with captions, Under the hood (checked against each repo README and itch kit), "$5.00 – get NAME on itch.io", prev / All six / next. THRESHER's page covers the effect and THRESHER Instrument. 27 WEBP pictures in public/lab/bbs/ from the itch kit's current stills (`scripts/make-bbs-images.py`). /lab/crank → /lab/black-box-suite/crank (308). Sitemap lists the six pages. Lab heroes get width/height hints (no layout shift).
 - Verified: lint, build, e2e_admin ALL PASS (throwaway DB); Playwright sweep of the suite page + six pages × pop art/demo/Original × 390/1440: 0 sideways scroll, CLS 0, 0 console errors, every image loads with width/height + alt; responsive_audit (320/390/768/1366) 0 issues; header audit clean apart from the pop-art straddle "overlap" that every Lab page reports by design (HAYWIRE met the circle at 768px: names of 7+ letters now shrink to fit); Lighthouse (mobile) 100/100/100/100 on the suite page and THRESHER, CLS 0.
