@@ -871,8 +871,8 @@ html[data-theme="pop-art"] .page > p.small:first-child + .page-title + :is(.post
 html[data-theme="pop-art"] .site-main:has(.home)        { --sec: var(--orange); --sec2: var(--blue); }
 html[data-theme="pop-art"] .site-main:has(.bio-layout)  { --sec: var(--pink);   --sec2: var(--lime); }
 html[data-theme="pop-art"] .site-main:has(.lab-grid, .lab-detail) { --sec: var(--blue); --sec2: var(--orange); }
-/* THE BLACK BOX SUITE's brand has no orange (only ROYGBIV's rainbow wordmark), so its pages swap the Lab's orange for pink. */
-html[data-theme="pop-art"] .site-main:has(.bbs-suite, .bbs-plugin) { --sec2: var(--pink); }
+/* THE BLACK BOX SUITE's brand has no orange (only ROYGBIV's rainbow wordmark). Its pages hold Markdown/.markdown, so the
+   circle and title bar come out lime (the `.markdown` rule below); the "In progress" chip swaps orange for pink. */
 html[data-theme="pop-art"] :is(.bbs-suite, .bbs-plugin) .lab-status-building { background: var(--pink); }
 html[data-theme="pop-art"] .site-main:has(.recipe-grid, .recipe-page, .recipe-form) { --sec: var(--lime); --sec2: var(--pink); }
 html[data-theme="pop-art"] .site-main:has(.song-folders, .song-list, .song-viewer) { --sec: var(--lime); --sec2: var(--blue); }
