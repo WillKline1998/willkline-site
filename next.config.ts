@@ -14,11 +14,12 @@ const nextConfig: NextConfig = {
   },
   // Renamed Lab entries keep their old URLs: the "polymetric sequencer" teaser became karlheinz
   // (scripts/add-karlheinz-lab.ts), and the CRANK teaser became a section of THE BLACK BOX SUITE
-  // (scripts/add-black-box-suite-lab.ts). Each script moves its row to the new slug.
+  // (scripts/add-black-box-suite-lab.ts). Each script moves its row to the new slug. Since Dec 13 every suite plug-in
+  // has its own page (/lab/black-box-suite/<plug-in>), so the old CRANK URL goes straight to CRANK's.
   async redirects() {
     return [
       { source: "/lab/polymetric-sequencer", destination: "/lab/karlheinz", permanent: true },
-      { source: "/lab/crank", destination: "/lab/black-box-suite", permanent: true },
+      { source: "/lab/crank", destination: "/lab/black-box-suite/crank", permanent: true },
     ];
   },
   // Pages point browsers at the generated /icon, but some link-preview crawlers and old browsers ask for

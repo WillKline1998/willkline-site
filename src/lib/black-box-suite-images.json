@@ -1,0 +1,164 @@
+{
+ "crank-cranked": {
+  "height": 1024,
+  "src": "/lab/bbs/crank-cranked-1440.webp",
+  "srcSet": "/lab/bbs/crank-cranked-720.webp 720w, /lab/bbs/crank-cranked-1440.webp 1440w",
+  "width": 1440
+ },
+ "crank-editor": {
+  "height": 1024,
+  "src": "/lab/bbs/crank-editor-1440.webp",
+  "srcSet": "/lab/bbs/crank-editor-720.webp 720w, /lab/bbs/crank-editor-1440.webp 1440w",
+  "width": 1440
+ },
+ "crank-presets": {
+  "height": 900,
+  "src": "/lab/bbs/crank-presets-1440.webp",
+  "srcSet": "/lab/bbs/crank-presets-720.webp 720w, /lab/bbs/crank-presets-1440.webp 1440w",
+  "width": 1440
+ },
+ "crank-thumb": {
+  "height": 450,
+  "src": "/lab/bbs/crank-thumb-800.webp",
+  "srcSet": "/lab/bbs/crank-thumb-480.webp 480w, /lab/bbs/crank-thumb-800.webp 800w",
+  "width": 800
+ },
+ "haywire-black-box": {
+  "height": 955,
+  "src": "/lab/bbs/haywire-black-box-1440.webp",
+  "srcSet": "/lab/bbs/haywire-black-box-720.webp 720w, /lab/bbs/haywire-black-box-1440.webp 1440w",
+  "width": 1440
+ },
+ "haywire-editor": {
+  "height": 955,
+  "src": "/lab/bbs/haywire-editor-1440.webp",
+  "srcSet": "/lab/bbs/haywire-editor-720.webp 720w, /lab/bbs/haywire-editor-1440.webp 1440w",
+  "width": 1440
+ },
+ "haywire-presets": {
+  "height": 953,
+  "src": "/lab/bbs/haywire-presets-1440.webp",
+  "srcSet": "/lab/bbs/haywire-presets-720.webp 720w, /lab/bbs/haywire-presets-1440.webp 1440w",
+  "width": 1440
+ },
+ "haywire-thumb": {
+  "height": 450,
+  "src": "/lab/bbs/haywire-thumb-800.webp",
+  "srcSet": "/lab/bbs/haywire-thumb-480.webp 480w, /lab/bbs/haywire-thumb-800.webp 800w",
+  "width": 800
+ },
+ "reflector-crystal-cave": {
+  "height": 1080,
+  "src": "/lab/bbs/reflector-crystal-cave-1440.webp",
+  "srcSet": "/lab/bbs/reflector-crystal-cave-720.webp 720w, /lab/bbs/reflector-crystal-cave-1440.webp 1440w",
+  "width": 1440
+ },
+ "reflector-editor": {
+  "height": 1080,
+  "src": "/lab/bbs/reflector-editor-1440.webp",
+  "srcSet": "/lab/bbs/reflector-editor-720.webp 720w, /lab/bbs/reflector-editor-1440.webp 1440w",
+  "width": 1440
+ },
+ "reflector-presets": {
+  "height": 877,
+  "src": "/lab/bbs/reflector-presets-1440.webp",
+  "srcSet": "/lab/bbs/reflector-presets-720.webp 720w, /lab/bbs/reflector-presets-1440.webp 1440w",
+  "width": 1440
+ },
+ "reflector-thumb": {
+  "height": 450,
+  "src": "/lab/bbs/reflector-thumb-800.webp",
+  "srcSet": "/lab/bbs/reflector-thumb-480.webp 480w, /lab/bbs/reflector-thumb-800.webp 800w",
+  "width": 800
+ },
+ "retort-black-box": {
+  "height": 900,
+  "src": "/lab/bbs/retort-black-box-1440.webp",
+  "srcSet": "/lab/bbs/retort-black-box-720.webp 720w, /lab/bbs/retort-black-box-1440.webp 1440w",
+  "width": 1440
+ },
+ "retort-editor": {
+  "height": 900,
+  "src": "/lab/bbs/retort-editor-1440.webp",
+  "srcSet": "/lab/bbs/retort-editor-720.webp 720w, /lab/bbs/retort-editor-1440.webp 1440w",
+  "width": 1440
+ },
+ "retort-freeze": {
+  "height": 900,
+  "src": "/lab/bbs/retort-freeze-1440.webp",
+  "srcSet": "/lab/bbs/retort-freeze-720.webp 720w, /lab/bbs/retort-freeze-1440.webp 1440w",
+  "width": 1440
+ },
+ "retort-presets": {
+  "height": 1044,
+  "src": "/lab/bbs/retort-presets-1440.webp",
+  "srcSet": "/lab/bbs/retort-presets-720.webp 720w, /lab/bbs/retort-presets-1440.webp 1440w",
+  "width": 1440
+ },
+ "retort-thumb": {
+  "height": 450,
+  "src": "/lab/bbs/retort-thumb-800.webp",
+  "srcSet": "/lab/bbs/retort-thumb-480.webp 480w, /lab/bbs/retort-thumb-800.webp 800w",
+  "width": 800
+ },
+ "roygbiv-dice": {
+  "height": 900,
+  "src": "/lab/bbs/roygbiv-dice-1440.webp",
+  "srcSet": "/lab/bbs/roygbiv-dice-720.webp 720w, /lab/bbs/roygbiv-dice-1440.webp 1440w",
+  "width": 1440
+ },
+ "roygbiv-dissonance": {
+  "height": 900,
+  "src": "/lab/bbs/roygbiv-dissonance-1440.webp",
+  "srcSet": "/lab/bbs/roygbiv-dissonance-720.webp 720w, /lab/bbs/roygbiv-dissonance-1440.webp 1440w",
+  "width": 1440
+ },
+ "roygbiv-editor": {
+  "height": 900,
+  "src": "/lab/bbs/roygbiv-editor-1440.webp",
+  "srcSet": "/lab/bbs/roygbiv-editor-720.webp 720w, /lab/bbs/roygbiv-editor-1440.webp 1440w",
+  "width": 1440
+ },
+ "roygbiv-presets": {
+  "height": 900,
+  "src": "/lab/bbs/roygbiv-presets-1440.webp",
+  "srcSet": "/lab/bbs/roygbiv-presets-720.webp 720w, /lab/bbs/roygbiv-presets-1440.webp 1440w",
+  "width": 1440
+ },
+ "roygbiv-thumb": {
+  "height": 450,
+  "src": "/lab/bbs/roygbiv-thumb-800.webp",
+  "srcSet": "/lab/bbs/roygbiv-thumb-480.webp 480w, /lab/bbs/roygbiv-thumb-800.webp 800w",
+  "width": 800
+ },
+ "thresher-black-box": {
+  "height": 900,
+  "src": "/lab/bbs/thresher-black-box-1440.webp",
+  "srcSet": "/lab/bbs/thresher-black-box-720.webp 720w, /lab/bbs/thresher-black-box-1440.webp 1440w",
+  "width": 1440
+ },
+ "thresher-effect": {
+  "height": 900,
+  "src": "/lab/bbs/thresher-effect-1440.webp",
+  "srcSet": "/lab/bbs/thresher-effect-720.webp 720w, /lab/bbs/thresher-effect-1440.webp 1440w",
+  "width": 1440
+ },
+ "thresher-instrument": {
+  "height": 900,
+  "src": "/lab/bbs/thresher-instrument-1440.webp",
+  "srcSet": "/lab/bbs/thresher-instrument-720.webp 720w, /lab/bbs/thresher-instrument-1440.webp 1440w",
+  "width": 1440
+ },
+ "thresher-instrument-notes": {
+  "height": 900,
+  "src": "/lab/bbs/thresher-instrument-notes-1440.webp",
+  "srcSet": "/lab/bbs/thresher-instrument-notes-720.webp 720w, /lab/bbs/thresher-instrument-notes-1440.webp 1440w",
+  "width": 1440
+ },
+ "thresher-thumb": {
+  "height": 450,
+  "src": "/lab/bbs/thresher-thumb-800.webp",
+  "srcSet": "/lab/bbs/thresher-thumb-480.webp 480w, /lab/bbs/thresher-thumb-800.webp 800w",
+  "width": 800
+ }
+}

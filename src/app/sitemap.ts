@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 import { sections } from "@/lib/sections";
+import { SUITE_PLUGINS, SUITE_SLUG } from "@/lib/black-box-suite";
 
 const BASE = "https://willkline.net";
 
@@ -19,5 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...albums.map((a) => ({ url: `${BASE}/music/${a.slug}` })),
     ...posts.map((p) => ({ url: `${BASE}/writing/${p.slug}`, lastModified: p.updatedAt })),
     ...lab.map((p) => ({ url: `${BASE}/lab/${p.slug}`, lastModified: p.updatedAt })),
+    // THE BLACK BOX SUITE's plug-in pages (code, not rows) are listed while the suite entry is published.
+    ...(lab.some((p) => p.slug === SUITE_SLUG) ? SUITE_PLUGINS.map((p) => ({ url: `${BASE}/lab/${SUITE_SLUG}/${p.slug}` })) : []),
   ];
 }

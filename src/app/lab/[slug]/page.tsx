@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
@@ -7,6 +8,8 @@ import { Markdown } from "@/components/Markdown";
 import { LabStatus, techList } from "@/components/LabStatus";
 import { DemoBounce } from "@/components/DemoBounce";
 import { TechChip } from "@/components/TechChip";
+import { SuitePluginGrid } from "@/components/SuitePlugins";
+import { SUITE_GRID_MARKER, SUITE_SLUG } from "@/lib/black-box-suite";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +37,7 @@ export default async function LabProjectPage(props: PageProps<"/lab/[slug]">) {
   const p = await load((await props.params).slug);
   if (!p) notFound();
   return (
-    <article className="page lab-detail">
+    <article className={p.slug === SUITE_SLUG ? "page lab-detail bbs-suite" : "page lab-detail"}>
       <DemoBounce selector=".lab-detail .tech-chip" />
       {/* Back link + status chips: one meta row above the title. Pop art lays it out side by side and grows its
           colour band by that row's height (globals.css, "Lab detail pages"), so the title stays inside the band. */}
@@ -77,11 +80,20 @@ export default async function LabProjectPage(props: PageProps<"/lab/[slug]">) {
       </p>
       {p.imageUrl && (
         <figure className="media media-image lab-hero">
+          {/* Lab pictures are built 16:9 (scripts/make-lab-images.py); the size hint reserves the space before the
+              file arrives (no layout shift), and the picture's own aspect takes over once it has loaded. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.imageUrl} alt={p.imageAlt} />
+          <img src={p.imageUrl} alt={p.imageAlt} width={1600} height={900} fetchPriority="high" />
         </figure>
       )}
-      <Markdown>{p.body}</Markdown>
+      {/* THE BLACK BOX SUITE: a {{plugins}} line in the body is where the six plug-in cards go (each links to its own
+          page, src/app/lab/[slug]/[plugin]). Other entries render their body as it is. */}
+      {(p.slug === SUITE_SLUG ? p.body.split(SUITE_GRID_MARKER) : [p.body]).map((part, i) => (
+        <Fragment key={i}>
+          {i > 0 && <SuitePluginGrid />}
+          {part.trim() && <Markdown>{part}</Markdown>}
+        </Fragment>
+      ))}
     </article>
   );
 }
