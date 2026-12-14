@@ -2,6 +2,11 @@
 
 Newest first. Every work session ends with an entry: what changed, what's verified, what's next.
 
+## 2026-12-14 — THE BLACK BOX SUITE: "Where it's going" closing section
+- Done: Will asked for a closing bit on the suite's Lab page about where the project is going, justifying the In progress chip. New section before the AI sentence (add-script + prod run): the suite is released but still growing, and the directions being explored with no dates or promises: Black Box Modular, browser versions, Max for Live editions, Windows, new members. Chip kept ("BUILDING,LIVE"). Chrome extensions left out: no such idea exists in the plan or the Side Hustle Ideas notes.
+- Verified: lint, tsc, build; local Playwright 390/768/1366 (0 sideways scroll, list markers, AI sentence still 15.12px), live curl + screenshot after the prod run.
+- Next: nothing.
+
 ## 2026-12-13 — THE BLACK BOX SUITE: new tagline, "can't plan", smaller AI sentence
 - Done: tagline heading is now "Make music with the part you can't plan." (was "Rethink how you play with sound, not recreate how you play with sound."); "in ways you didn't plan" → "in ways you can't plan" (add-script + prod run). The closing AI sentence is 0.9em of the prose (16.8 → 15.1px), still italic, same colour (one rule in globals.css, suite page only).
 - Verified: lint, build; live Playwright at 1440 + 390 (sizes 15.12 vs 16.8px, 0 sideways scroll, In-progress chip unchanged), screenshots checked.

@@ -50,6 +50,16 @@ I first tried the idea in [karlheinz](/lab/karlheinz)'s visualizer, where you sl
 - **You can always get home.** Back the black box off and everything returns to where *you* had it.
 - **A surprise you love can be kept.** The randomness is seeded, so a moment can be captured and recalled exactly.
 
+## Where it's going
+
+The suite is released: all six plug-ins are out and working. The In progress chip stays because it isn't done growing. These are the directions I'm exploring. Some may change, and none of them has a date.
+
+- **Black Box Modular.** The black box leaves the computer and moves into a modular synth rack.
+- **In a web page.** Browser versions you can play with without installing anything.
+- **Inside Ableton Live.** Max for Live editions of the plug-ins.
+- **Windows.** The suite is Mac-only for now.
+- **New members.** Six is where the suite starts, not where it has to stop.
+
 *I designed these plug-ins myself and used AI assistance to write their code and this text, but the sound design, testing and final decisions are mine, and the plug-ins contain no AI-generated audio or samples and run no AI models.*
 `,
   tech: "RNBO, JUCE, Max/MSP",
