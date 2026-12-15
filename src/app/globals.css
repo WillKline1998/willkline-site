@@ -336,6 +336,14 @@ a:hover { text-decoration: underline; }
 .bbs-figure { margin: 1.4rem 0; }
 .bbs-figure img { width: 100%; height: auto; max-height: none; }
 .bbs-price { font-weight: 600; margin-top: 1.6rem; }
+/* Plug-in pages: one silent loop under "What it does" (LoopClip). A fixed 16:9 box, dark like the editors, so the
+   page doesn't move while the poster/video arrive. The Pause/Play button is a quiet label-sized link, 44px tall. */
+.bbs-clip { margin: 1.4rem 0 1.6rem; }
+.bbs-clip-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #15191c; border-radius: var(--radius); }
+.bbs-clip-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.bbs-clip-caption > span { padding-top: 0.35rem; }
+.bbs-clip-toggle { flex: none; min-width: 3.6rem; min-height: 44px; margin: -0.35rem -0.35rem 0 0; padding: 0 0.35rem; background: none; border: 0; cursor: pointer; font-family: var(--font-label); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.bbs-clip-toggle:hover { color: var(--ink); }
 .bbs-pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem 1rem; align-items: center; margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .bbs-pager a { display: inline-flex; align-items: center; min-height: 44px; }
 .bbs-pager a[rel="next"] { justify-self: end; text-align: right; }
@@ -877,6 +885,8 @@ html[data-theme="pop-art"] .site-main:has(.lab-grid, .lab-detail) { --sec: var(-
 /* THE BLACK BOX SUITE's brand has no orange (only ROYGBIV's rainbow wordmark). Its pages hold Markdown/.markdown, so the
    circle and title bar come out lime (the `.markdown` rule below); the "In progress" chip swaps orange for pink. */
 html[data-theme="pop-art"] :is(.bbs-suite, .bbs-plugin) .lab-status-building { background: var(--pink); }
+html[data-theme="pop-art"] .bbs-clip-video { border-radius: 0; border: var(--line); box-shadow: var(--shadow-sm); }
+html[data-theme="pop-art"] .bbs-clip-toggle { color: var(--black); font-weight: 700; }
 html[data-theme="pop-art"] .site-main:has(.recipe-grid, .recipe-page, .recipe-form) { --sec: var(--lime); --sec2: var(--pink); }
 html[data-theme="pop-art"] .site-main:has(.song-folders, .song-list, .song-viewer) { --sec: var(--lime); --sec2: var(--blue); }
 html[data-theme="pop-art"] .site-main:has(.album-grid, .album-detail) { --sec: var(--pink); --sec2: var(--blue); }

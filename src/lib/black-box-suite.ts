@@ -32,9 +32,37 @@ export type SuitePlugin = {
   hood: string[];
   price: string;
   itchUrl: string;
+  /** A 6-second silent loop from the plug-in's v3 film, shown after "What it does" (src/components/LoopClip.tsx). */
+  clip: SuiteClip;
+};
+/** Files in public/lab/bbs/video/, made by scripts/make-bbs-clips.sh (1280x720 H.264 + VP9, no audio, WEBP poster). */
+export type SuiteClip = {
+  name: string;
+  mp4: string;
+  webm: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** Seconds into the loop where the poster was taken; playback starts there so still and motion match. */
+  start: number;
+  /** What the clip shows, for screen readers. */
+  label: string;
+  /** One plain sentence under the clip. */
+  caption: string;
 };
 
 const img = (key: ImageKey, alt: string, caption?: string): SuiteImage => ({ ...images[key], alt, caption });
+const clip = (slug: string, name: string, start: number, label: string, caption: string): SuiteClip => ({
+  name,
+  mp4: `/lab/bbs/video/${slug}-loop.mp4`,
+  webm: `/lab/bbs/video/${slug}-loop.webm`,
+  poster: `/lab/bbs/video/${slug}-poster.webp`,
+  width: 1280,
+  height: 720,
+  start,
+  label: `${label} A silent six-second loop.`,
+  caption,
+});
 
 const FORMATS = "VST3 and Audio Unit, macOS 11 or later, Apple Silicon and Intel in one universal build, signed and notarized by Apple.";
 
@@ -75,6 +103,7 @@ export const SUITE_PLUGINS: SuitePlugin[] = [
     ],
     price: "$5.00",
     itchUrl: "https://willkline.itch.io/crank",
+    clip: clip("crank", "CRANK", 3.6, "Close-up of the CRANK editor: the big crank knob turns from 0 to 11, glows red at the top, and returns to 0.", "CRANK's own editor, drawn by the plug-in's code, as the crank goes from 0 to 11 and back."),
   },
   {
     slug: "reflector",
@@ -110,6 +139,7 @@ export const SUITE_PLUGINS: SuitePlugin[] = [
     ],
     price: "$5.00",
     itchUrl: "https://willkline.itch.io/reflector",
+    clip: clip("reflector", "REFLECTOR", 2, "REFLECTOR's view of the Whisper Dome: pale lines fan out from the red SOUND dot and the green YOU dot to the walls of the polyhedron.", "REFLECTOR in the Whisper Dome, drawn by the plug-in's code: one line for each path the sound takes off the walls to you."),
   },
   {
     slug: "haywire",
@@ -145,6 +175,7 @@ export const SUITE_PLUGINS: SuitePlugin[] = [
     ],
     price: "$5.00",
     itchUrl: "https://willkline.itch.io/haywire",
+    clip: clip("haywire", "HAYWIRE", 2, "Close-up of the HAYWIRE editor's flanger and phaser knobs at RANDOMNESS 100%: small cyan dots wander around each knob's setting.", "HAYWIRE's own editor, drawn by the plug-in's code: the flanger and phaser at RANDOMNESS 100%, the cyan dots showing what plays."),
   },
   {
     slug: "retort",
@@ -185,6 +216,7 @@ export const SUITE_PLUGINS: SuitePlugin[] = [
     ],
     price: "$5.00",
     itchUrl: "https://willkline.itch.io/retort",
+    clip: clip("retort", "RETORT", 2.5, "RETORT's pond: rings spread out from the left and right centres and fade, one ring per repeat.", "RETORT's pond, drawn by the plug-in's code: every ring is one repeat of the delay."),
   },
   {
     slug: "thresher",
@@ -226,6 +258,7 @@ export const SUITE_PLUGINS: SuitePlugin[] = [
     ],
     price: "$5.00",
     itchUrl: "https://willkline.itch.io/thresher",
+    clip: clip("thresher", "THRESHER", 2.5, "THRESHER Instrument's view: blue and grey grain shapes appear and fade over a grey waveform.", "THRESHER Instrument, drawn by the plug-in's code: every grain is drawn as it fires over the built-in loop."),
   },
   {
     slug: "roygbiv",
@@ -266,6 +299,7 @@ export const SUITE_PLUGINS: SuitePlugin[] = [
     ],
     price: "$5.00",
     itchUrl: "https://willkline.itch.io/roygbiv",
+    clip: clip("roygbiv", "ROYGBIV", 0.1, "Close-up of ROYGBIV's pitch lanes: the green ribbon of voice A holds a fifth while voice B's ribbon steps between a minor sixth and an octave.", "ROYGBIV's pitch lanes, drawn by the plug-in's code: voice B trades intervals while voice A holds its fifth."),
   },
 ];
 

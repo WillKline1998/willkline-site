@@ -2,6 +2,11 @@
 
 Newest first. Every work session ends with an entry: what changed, what's verified, what's next.
 
+## 2026-12-15 — THE BLACK BOX SUITE: a silent 6-second loop on each plug-in page
+- Done: Will said to try short looping clips ("give that a shot"). Each of the six plug-in pages now has one silent loop under "What it does", from the approved v3 films' 6 s loops, with one plain caption sentence and a small Pause/Play link. `src/components/LoopClip.tsx` (muted, inline, no native controls, no audio track in the files, plays only while on screen, never under prefers-reduced-motion — then the poster still stays until Play; fixed 16:9 box). Files: `public/lab/bbs/video/<plug-in>-loop.mp4` (H.264 1280x720, faststart) + `.webm` (VP9) + `-poster.webp`, 5.6 MB in all, rebuilt by `scripts/make-bbs-clips.sh`; clip data + captions in `src/lib/black-box-suite.ts`. The suite page gets NO clip: the suite loop shows "All six: $20" in every frame, and new Lab elements carry no prices. No DB change.
+- Verified: lint, tsc, build; local Playwright (Chrome) on the suite page + six pages at 390/768/1366: clips play muted from the mp4, pause off screen and resume on screen, Pause/Play works, reduced motion = paused poster + Play, CLS 0, no sideways scroll, 0 console errors, no 4xx; WebKit iPhone 13 emulation plays inline; pop art / Original / demo screenshots checked.
+- Next: Will's reaction. Undo = revert the commit (see DECISIONS).
+
 ## 2026-12-14 — THE BLACK BOX SUITE: "Where it's going" closing section
 - Done: Will asked for a closing bit on the suite's Lab page about where the project is going, justifying the In progress chip. New section before the AI sentence (add-script + prod run): the suite is released but still growing, and the directions being explored with no dates or promises: Black Box Modular, browser versions, Max for Live editions, Windows, new members. Chip kept ("BUILDING,LIVE"). Chrome extensions left out: no such idea exists in the plan or the Side Hustle Ideas notes.
 - Verified: lint, tsc, build; local Playwright 390/768/1366 (0 sideways scroll, list markers, AI sentence still 15.12px), live curl + screenshot after the prod run.

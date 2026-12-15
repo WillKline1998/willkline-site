@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { openGraph } from "@/lib/seo";
 import { LabStatus } from "@/components/LabStatus";
 import { SuitePicture } from "@/components/SuitePlugins";
+import { LoopClip } from "@/components/LoopClip";
 import { SUITE_PLUGINS, SUITE_SLUG, findSuitePlugin } from "@/lib/black-box-suite";
 
 // One page per Black Box Suite plug-in (/lab/black-box-suite/<plug-in>), all with the same structure. The content is
@@ -68,6 +69,7 @@ export default async function SuitePluginPage(props: Props) {
         {p.what.map((t) => (
           <p key={t}>{t}</p>
         ))}
+        <LoopClip clip={p.clip} />
         <h2>Different states</h2>
         {p.states.map((s) => (
           <figure key={s.src} className="media media-image bbs-figure">
