@@ -9,7 +9,12 @@ import { LabStatus, techList } from "@/components/LabStatus";
 import { DemoBounce } from "@/components/DemoBounce";
 import { TechChip } from "@/components/TechChip";
 import { SuitePluginGrid } from "@/components/SuitePlugins";
-import { SUITE_GRID_MARKER, SUITE_SLUG } from "@/lib/black-box-suite";
+import { FilmPlayer } from "@/components/FilmPlayer";
+import { SUITE_FILM, SUITE_FILM_MARKER, SUITE_GRID_MARKER, SUITE_SLUG } from "@/lib/black-box-suite";
+
+// THE BLACK BOX SUITE's body carries two marker lines: {{plugins}} (the six plug-in cards) and {{film}} (the suite film,
+// before the closing AI sentence). Split on both, keeping the markers, so each renders where its line is.
+const SUITE_PARTS = new RegExp(`(${[SUITE_GRID_MARKER, SUITE_FILM_MARKER].map((m) => m.replace(/[{}]/g, "\\$&")).join("|")})`);
 
 export const dynamic = "force-dynamic";
 
@@ -87,11 +92,17 @@ export default async function LabProjectPage(props: PageProps<"/lab/[slug]">) {
         </figure>
       )}
       {/* THE BLACK BOX SUITE: a {{plugins}} line in the body is where the six plug-in cards go (each links to its own
-          page, src/app/lab/[slug]/[plugin]). Other entries render their body as it is. */}
-      {(p.slug === SUITE_SLUG ? p.body.split(SUITE_GRID_MARKER) : [p.body]).map((part, i) => (
+          page, src/app/lab/[slug]/[plugin]); a {{film}} line is where the suite film goes. Other entries render their
+          body as it is. */}
+      {(p.slug === SUITE_SLUG ? p.body.split(SUITE_PARTS) : [p.body]).map((part, i) => (
         <Fragment key={i}>
-          {i > 0 && <SuitePluginGrid />}
-          {part.trim() && <Markdown>{part}</Markdown>}
+          {part === SUITE_GRID_MARKER ? (
+            <SuitePluginGrid />
+          ) : part === SUITE_FILM_MARKER ? (
+            <FilmPlayer film={SUITE_FILM} />
+          ) : (
+            part.trim() && <Markdown>{part}</Markdown>
+          )}
         </Fragment>
       ))}
     </article>

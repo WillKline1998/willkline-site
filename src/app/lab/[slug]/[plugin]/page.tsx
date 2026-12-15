@@ -5,6 +5,7 @@ import { openGraph } from "@/lib/seo";
 import { LabStatus } from "@/components/LabStatus";
 import { SuitePicture } from "@/components/SuitePlugins";
 import { LoopClip } from "@/components/LoopClip";
+import { FilmPlayer } from "@/components/FilmPlayer";
 import { SUITE_PLUGINS, SUITE_SLUG, findSuitePlugin } from "@/lib/black-box-suite";
 
 // One page per Black Box Suite plug-in (/lab/black-box-suite/<plug-in>), all with the same structure. The content is
@@ -81,6 +82,7 @@ export default async function SuitePluginPage(props: Props) {
         {p.hood.map((t) => (
           <p key={t}>{t}</p>
         ))}
+        <FilmPlayer film={p.film} />
         <p className="bbs-price">
           {p.price} –{" "}
           <a href={p.itchUrl} target="_blank" rel="noreferrer">

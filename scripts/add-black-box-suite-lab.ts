@@ -5,6 +5,8 @@
 // src/lib/black-box-suite.ts + src/app/lab/[slug]/[plugin]/page.tsx, with pictures from scripts/make-bbs-images.py.
 // This body stays short (Will: "add one layer of depth"): the idea, the {{plugins}} line where the six cards render,
 // the bundle line, where it comes from, the ground rules and the AI sentence (verbatim from the itch.io kit).
+// A {{film}} line (Dec 15, BI-013) is where the suite's v3 film renders (src/components/FilmPlayer.tsx), just before the
+// AI sentence, which stays the last word.
 // History: the entry began as the standalone CRANK teaser (slug `crank`, scripts/add-crank-lab.ts); the first run moved
 // that row to this slug, and next.config.ts 308-redirects /lab/crank (now to CRANK's own page).
 // Name: always THE BLACK BOX SUITE in caps; tagline and mission are Will's words, verbatim (tagline since Dec 13: "Make music with the part you can't plan."; brand guide:
@@ -59,6 +61,8 @@ The suite is released: all six plug-ins are out and working. The In progress chi
 - **Inside Ableton Live.** Max for Live editions of the plug-ins.
 - **Windows.** The suite is Mac-only for now.
 - **New members.** Six is where the suite starts, not where it has to stop.
+
+{{film}}
 
 *I designed these plug-ins myself and used AI assistance to write their code and this text, but the sound design, testing and final decisions are mine, and the plug-ins contain no AI-generated audio or samples and run no AI models.*
 `,
